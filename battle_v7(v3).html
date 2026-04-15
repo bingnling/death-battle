@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DEATH BATTLE V7 · Three-Way Domain Clash</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#08080a;--bg2:#0f0f14;--bg3:#15151c;
+  --border:rgba(255,255,255,0.06);--border2:rgba(255,255,255,0.11);
+  --c-jacob:#d4a017;--c-jay:#3a86ff;--c-noah:#06d6a0;--c-enric:#ef233c;
+  --c-ado:#8338ec;--c-alex:#ff6eb4;--c-consume:#0096c7;--c-breezy:#f72585;--c-jeon:#fb8500;
+  --muted:rgba(255,255,255,0.36);--text:rgba(255,255,255,0.91);--text2:rgba(255,255,255,0.6);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:'Crimson Pro',serif;min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.06) 2px,rgba(0,0,0,0.06) 4px);pointer-events:none;z-index:9999;}
+.container{max-width:920px;margin:0 auto;padding:2rem 1.5rem 5rem;}
+.header{text-align:center;padding:3rem 0 2rem;}
+.header-eyebrow{font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:4px;color:var(--c-enric);text-transform:uppercase;margin-bottom:1rem;}
+.header-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(52px,11vw,100px);letter-spacing:4px;line-height:.88;text-shadow:0 0 80px rgba(239,35,60,.2);}
+.header-title span{color:var(--c-enric);}
+.header-sub{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:3px;color:var(--muted);margin-top:1rem;}
+.header-line{width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--c-enric),var(--c-jacob),var(--c-enric),transparent);margin:1.5rem 0;}
+ 
+.fighters-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:2rem;}
+@media(max-width:640px){.fighters-grid{grid-template-columns:1fr 1fr;}}
+.fighter-card{background:var(--bg2);border:1px solid var(--border);border-radius:4px;padding:14px;position:relative;overflow:hidden;transition:opacity .7s,filter .7s,border-color .5s,transform .3s,box-shadow .5s;}
+.fighter-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--accent,#666);}
+.fighter-card.dead{opacity:.15;filter:grayscale(1) brightness(.5);transform:scale(.97);}
+.fighter-card.dead::before{background:#2a2a2a;}
+.fighter-card.sacrificed{opacity:.22;filter:sepia(1) brightness(.4);}
+.fighter-card.champion{box-shadow:0 0 40px rgba(212,160,23,.3);}
+.fighter-card.champion::before{background:var(--c-jacob);}
+.fighter-card.rage{animation:rageP 1.4s ease-in-out infinite;}
+.fighter-card.spiral-glow{animation:spiralGlow 2s ease-in-out infinite;}
+.fighter-card.domain-active{animation:domainPulse 1.5s ease-in-out infinite;}
+.fighter-card.alex-domain{animation:alexDice 2s linear infinite;}
+.fighter-card.ado-domain{animation:adoGlitch 0.5s ease-in-out infinite;}
+.fighter-card.enric-domain{animation:enricNarrative 3s ease-in-out infinite;}
+@keyframes rageP{0%,100%{box-shadow:0 0 0 rgba(239,35,60,0);}50%{box-shadow:0 0 30px rgba(239,35,60,.45);}}
+@keyframes spiralGlow{0%,100%{box-shadow:0 0 0 rgba(58,134,255,0);}50%{box-shadow:0 0 40px rgba(58,134,255,.55),0 0 80px rgba(58,134,255,.2);}}
+@keyframes domainPulse{0%,100%{box-shadow:0 0 20px rgba(255,255,255,.2);}50%{box-shadow:0 0 50px rgba(255,255,255,.4),0 0 100px rgba(255,255,255,.2);}}
+@keyframes alexDice{0%{transform:rotate(0deg);}100%{transform:rotate(360deg);}}
+@keyframes adoGlitch{0%,100%{transform:translateX(0);filter:hue-rotate(0deg);}25%{transform:translateX(-2px);filter:hue-rotate(90deg);}75%{transform:translateX(2px);filter:hue-rotate(-90deg);}}
+@keyframes enricNarrative{0%,100%{text-shadow:0 0 10px rgba(239,35,60,.3);}50%{text-shadow:0 0 30px rgba(239,35,60,.6),0 0 60px rgba(239,35,60,.3);}}
+.fighter-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;}
+.fighter-name{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;line-height:1;}
+.fighter-title-small{font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.5px;color:var(--muted);margin-top:3px;text-transform:uppercase;}
+.fighter-badge{font-family:'Share Tech Mono',monospace;font-size:8px;padding:2px 7px;border-radius:2px;letter-spacing:1px;text-transform:uppercase;border:1px solid;white-space:nowrap;flex-shrink:0;}
+.hp-row{display:flex;justify-content:space-between;margin-bottom:4px;}
+.hp-label,.hp-num{font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:1px;}
+.hp-track{background:rgba(255,255,255,.05);border-radius:1px;height:3px;overflow:hidden;margin-bottom:6px;}
+.hp-fill{height:100%;border-radius:1px;transition:width 1.3s cubic-bezier(.4,0,.2,1),background 1s;}
+.core-row{display:flex;justify-content:space-between;margin-bottom:3px;}
+.core-label{font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--muted);letter-spacing:.5px;}
+.core-num{font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.5px;}
+.core-track{background:rgba(255,255,255,.04);border-radius:1px;height:2px;overflow:hidden;margin-bottom:8px;}
+.core-fill{height:100%;border-radius:1px;transition:width 1.3s cubic-bezier(.4,0,.2,1);opacity:.65;}
+.morale-track{background:rgba(255,110,180,.08);border-radius:1px;height:2px;overflow:hidden;margin-bottom:8px;}
+.morale-fill{height:100%;border-radius:1px;background:var(--c-alex);transition:width 1.3s;opacity:.8;}
+.rbd-row{display:flex;justify-content:space-between;margin-bottom:3px;}
+.rbd-track{background:rgba(247,37,133,.08);border-radius:1px;height:2px;overflow:hidden;margin-bottom:8px;}
+.rbd-fill{height:100%;border-radius:1px;background:var(--c-breezy);transition:width 1.3s;opacity:.75;}
+.ability-tag{font-family:'Share Tech Mono',monospace;font-size:7px;letter-spacing:.5px;padding:2px 5px;border:1px solid var(--border2);border-radius:2px;color:var(--text2);text-transform:uppercase;}
+.fighter-abilities{display:flex;flex-wrap:wrap;gap:3px;}
+.status-badge{font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:1px;padding:2px 7px;border-radius:2px;margin-top:7px;display:inline-block;text-transform:uppercase;border:1px solid;}
+.s-alive{border-color:rgba(6,214,160,.3);color:var(--c-noah);background:rgba(6,214,160,.06);}
+.s-dead{border-color:#222;color:#444;background:transparent;}
+.s-rage{border-color:rgba(239,35,60,.4);color:var(--c-enric);background:rgba(239,35,60,.07);animation:rageP 1s infinite;}
+.s-jackpot{border-color:rgba(212,160,23,.4);color:var(--c-jacob);background:rgba(212,160,23,.07);}
+.s-special{border-color:rgba(255,110,180,.3);color:var(--c-alex);background:rgba(255,110,180,.06);}
+.s-spiral{border-color:rgba(58,134,255,.5);color:var(--c-jay);background:rgba(58,134,255,.07);animation:spiralGlow 1.5s infinite;}
+ 
+.controls{display:flex;align-items:center;gap:12px;margin-bottom:1.5rem;flex-wrap:wrap;}
+.btn-main{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:2px;padding:10px 28px;background:var(--c-enric);color:#fff;border:none;border-radius:2px;cursor:pointer;transition:background .15s,transform .1s;}
+.btn-main:hover{background:#ff3349;}
+.btn-main:active{transform:scale(.97);}
+.btn-main:disabled{background:#1e1e1e;color:#333;cursor:default;}
+.btn-reset{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:2px;padding:10px 14px;background:transparent;color:var(--muted);border:1px solid var(--border2);border-radius:2px;cursor:pointer;transition:color .15s;text-transform:uppercase;}
+.btn-reset:hover{color:var(--text);}
+.phase-indicator{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--muted);margin-left:auto;text-transform:uppercase;}
+ 
+.battle-log{display:none;}
+.phase-block{margin-bottom:2.5rem;animation:phaseIn .5s ease;}
+@keyframes phaseIn{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+.phase-header{display:flex;align-items:center;gap:14px;margin-bottom:1rem;padding-bottom:10px;border-bottom:1px solid var(--border2);}
+.phase-num{font-family:'Bebas Neue',sans-serif;font-size:44px;color:var(--c-enric);line-height:1;opacity:.35;min-width:40px;}
+.phase-title-h{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;color:var(--text);line-height:1.1;}
+.phase-sub-h{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:1px;color:var(--muted);margin-top:2px;text-transform:uppercase;}
+ 
+.log-entry{font-size:15.5px;line-height:1.82;color:var(--text2);margin-bottom:11px;padding:11px 15px;border-left:2px solid var(--border);background:var(--bg3);border-radius:0 3px 3px 0;animation:entryIn .38s ease;}
+@keyframes entryIn{from{opacity:0;transform:translateX(-6px);}to{opacity:1;transform:translateX(0);}}
+.log-entry.flavor{border-left-color:rgba(212,160,23,.5);color:var(--text);font-style:italic;background:rgba(212,160,23,.03);}
+.log-entry.critical{border-left-color:rgba(239,35,60,.5);background:rgba(239,35,60,.04);}
+.log-entry.sad{border-left-color:rgba(120,120,255,.5);color:var(--text);background:rgba(120,120,255,.04);}
+.log-entry.sacrifice{border-left-color:rgba(255,255,255,.4);color:var(--text);font-weight:600;background:rgba(255,255,255,.03);}
+.log-entry.rage-entry{border-left-color:rgba(239,35,60,.6);color:var(--text);background:rgba(239,35,60,.06);}
+.log-entry.tragic{border-left-color:rgba(251,133,0,.6);color:var(--text);background:rgba(251,133,0,.04);}
+.log-entry.jackpot-entry{border-left-color:rgba(212,160,23,.6);color:var(--text);background:rgba(212,160,23,.05);}
+.log-entry.ko{border-left-color:rgba(239,35,60,.7);background:rgba(239,35,60,.08);color:var(--text);font-weight:600;}
+.log-entry.ko .ko-name{font-family:'Bebas Neue',sans-serif;font-size:23px;letter-spacing:2px;color:var(--c-enric);display:block;margin-bottom:4px;}
+.log-entry.elim-sad{border-left-color:rgba(160,160,255,.5);background:rgba(160,160,255,.05);color:var(--text);}
+.log-entry.elim-sad .elim-name{font-family:'Bebas Neue',sans-serif;font-size:21px;letter-spacing:2px;color:#aaaaff;display:block;margin-bottom:5px;}
+.log-entry.elim-tragic{border-left-color:rgba(251,133,0,.6);background:rgba(251,133,0,.06);color:var(--text);}
+.log-entry.elim-tragic .elim-name-t{font-family:'Bebas Neue',sans-serif;font-size:21px;letter-spacing:2px;color:var(--c-jeon);display:block;margin-bottom:5px;}
+.log-entry.winner-entry{border-left-color:rgba(212,160,23,.7);background:rgba(212,160,23,.07);color:var(--text);}
+.log-entry.winner-entry .winner-name{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:3px;color:var(--c-jacob);display:block;margin-bottom:6px;}
+.log-entry.alex-stat{border-left-color:rgba(255,110,180,.5);background:rgba(255,110,180,.04);color:var(--text);font-family:'Share Tech Mono',monospace;font-size:12px;line-height:1.7;}
+.log-entry.ado-speech{border-left-color:rgba(131,56,236,.5);background:rgba(131,56,236,.05);color:var(--text);}
+.log-entry.breezy-entry{border-left-color:rgba(247,37,133,.5);background:rgba(247,37,133,.04);color:var(--text);}
+.log-entry.consume-entry{border-left-color:rgba(0,150,199,.5);background:rgba(0,150,199,.04);color:var(--text);}
+.log-entry.arena-feed{border-left-color:rgba(255,220,0,.5);background:rgba(255,220,0,.03);color:var(--text);font-family:'Share Tech Mono',monospace;font-size:11px;line-height:1.75;}
+.log-entry.spiral{border-left-color:rgba(58,134,255,.95);background:rgba(58,134,255,.07);color:var(--text);font-size:16.5px;line-height:2.2;border-left-width:3px;}
+.log-entry.ultimate{border-left-color:rgba(255,255,255,.65);background:rgba(255,255,255,.04);color:var(--text);font-weight:600;font-size:16px;}
+.log-entry.rbd-entry{border-left-color:rgba(247,37,133,.85);background:rgba(247,37,133,.07);color:var(--text);font-weight:600;}
+.log-entry.reaction{border-left-color:rgba(255,255,255,.22);background:rgba(255,255,255,.02);color:var(--text);font-style:italic;}
+.log-entry.parallel{border-left-color:rgba(180,180,180,.3);background:transparent;color:var(--text2);font-style:italic;font-size:14px;}
+.log-entry.memorial{border-left-color:rgba(212,160,23,.35);background:rgba(212,160,23,.025);color:var(--text2);font-family:'Share Tech Mono',monospace;font-size:11px;line-height:1.8;}
+.log-entry.domain-clash{border-left-color:rgba(255,255,255,.8);background:linear-gradient(90deg,rgba(239,35,60,.1),rgba(131,56,236,.1),rgba(255,110,180,.1));color:var(--text);font-weight:600;text-shadow:0 0 10px rgba(255,255,255,.3);}
+.log-entry.announcer{border-left-color:rgba(255,220,0,.8);background:rgba(255,220,0,.06);color:var(--text);font-family:'Share Tech Mono',monospace;font-size:12px;line-height:1.8;text-transform:uppercase;}
+ 
+/* CHARACTER SPEECH COLORS */
+.spk-jacob{border-left-color:rgba(212,160,23,.75) !important;background:rgba(212,160,23,.05) !important;color:var(--text) !important;}
+.spk-jay{border-left-color:rgba(58,134,255,.75) !important;background:rgba(58,134,255,.05) !important;color:var(--text) !important;}
+.spk-ash{border-left-color:rgba(58,134,255,.5) !important;background:rgba(58,134,255,.03) !important;color:var(--text) !important;}
+.spk-noah{border-left-color:rgba(6,214,160,.75) !important;background:rgba(6,214,160,.05) !important;color:var(--text) !important;}
+.spk-enric{border-left-color:rgba(239,35,60,.75) !important;background:rgba(239,35,60,.05) !important;color:var(--text) !important;}
+.spk-ado{border-left-color:rgba(131,56,236,.75) !important;background:rgba(131,56,236,.06) !important;color:var(--text) !important;}
+.spk-alex{border-left-color:rgba(255,110,180,.75) !important;background:rgba(255,110,180,.05) !important;color:var(--text) !important;}
+.spk-consume{border-left-color:rgba(0,150,199,.75) !important;background:rgba(0,150,199,.05) !important;color:var(--text) !important;}
+.spk-breezy{border-left-color:rgba(247,37,133,.75) !important;background:rgba(247,37,133,.05) !important;color:var(--text) !important;}
+.spk-jeon{border-left-color:rgba(251,133,0,.75) !important;background:rgba(251,133,0,.05) !important;color:var(--text) !important;}
+ 
+.dmg-row{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0 2px;}
+.dmg-chip{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:1px;padding:2px 7px;border-radius:2px;border:1px solid;text-transform:uppercase;}
+.dc-red{color:#ff6655;border-color:rgba(239,35,60,.4);background:rgba(239,35,60,.08);}
+.dc-gold{color:#f5c842;border-color:rgba(212,160,23,.4);background:rgba(212,160,23,.08);}
+.dc-blue{color:#6aabff;border-color:rgba(58,134,255,.4);background:rgba(58,134,255,.08);}
+.dc-green{color:#06d6a0;border-color:rgba(6,214,160,.4);background:rgba(6,214,160,.08);}
+.dc-purple{color:#c49aff;border-color:rgba(131,56,236,.4);background:rgba(131,56,236,.08);}
+.dc-pink{color:#ff9ed4;border-color:rgba(255,110,180,.4);background:rgba(255,110,180,.08);}
+.dc-cyan{color:#7adcff;border-color:rgba(0,150,199,.4);background:rgba(0,150,199,.08);}
+.dc-orange{color:#ffb347;border-color:rgba(251,133,0,.4);background:rgba(251,133,0,.08);}
+.dc-white{color:#ccc;border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.05);}
+.dc-yellow{color:#ffe066;border-color:rgba(255,220,0,.4);background:rgba(255,220,0,.06);}
+ 
+.dice-display{display:inline-flex;align-items:center;gap:8px;background:var(--bg2);border:1px solid var(--border2);border-radius:4px;padding:6px 12px;margin:6px 0;font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:2px;}
+.die{display:inline-block;width:36px;height:36px;border:1px solid var(--c-alex);border-radius:4px;display:flex;align-items:center;justify-content:center;color:var(--c-alex);font-size:22px;}
+.die.kept{border-color:#f5c842;box-shadow:0 0 8px rgba(245,200,66,.5);}
+.die.discarded{opacity:0.4;}
+.dice-total{font-size:14px;font-family:'Share Tech Mono',monospace;color:var(--text2);margin-left:4px;}
+ 
+.crown-section{text-align:center;padding:3rem 1rem;border:1px solid var(--c-jacob);border-radius:4px;background:rgba(212,160,23,.03);margin-top:2rem;display:none;animation:crownIn 1.2s ease;}
+@keyframes crownIn{from{opacity:0;transform:scale(.94);}to{opacity:1;transform:scale(1);}}
+.crown-eyebrow{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:4px;color:var(--c-jacob);text-transform:uppercase;margin-bottom:1rem;}
+.crown-name{font-family:'Bebas Neue',sans-serif;font-size:clamp(50px,10vw,86px);letter-spacing:4px;color:#f5c842;line-height:1;text-shadow:0 0 50px rgba(245,200,66,.3);}
+.crown-title{font-family:'Crimson Pro',serif;font-size:18px;color:var(--text2);margin-top:8px;font-style:italic;}
+.crown-hp{font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:3px;color:var(--c-jacob);margin-top:.8rem;text-transform:uppercase;}
+.crown-quote{font-family:'Crimson Pro',serif;font-size:16px;font-style:italic;color:var(--muted);margin-top:1.5rem;max-width:560px;margin-left:auto;margin-right:auto;line-height:1.78;}
+.crown-fallen{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--muted);margin-top:1.5rem;text-transform:uppercase;}
+.crown-final{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:3px;color:var(--c-enric);margin-top:1.5rem;}
+ 
+.epilogue-section{margin-top:2.5rem;border-top:1px solid var(--border);padding-top:2rem;}
+.epilogue-eyebrow{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:4px;color:var(--muted);text-transform:uppercase;margin-bottom:1.2rem;text-align:center;}
+.epilogue-entry{font-family:'Crimson Pro',serif;font-size:15px;line-height:1.9;color:var(--text2);margin-bottom:10px;padding:10px 15px;border-left:1px solid var(--border);background:rgba(255,255,255,.01);}
+.epilogue-name{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;display:block;margin-bottom:5px;}
+.epilogue-closing{font-family:'Crimson Pro',serif;font-style:italic;font-size:15px;color:var(--muted);text-align:center;margin-top:1.5rem;line-height:2;}
+::-webkit-scrollbar{width:3px;}::-webkit-scrollbar-track{background:var(--bg);}::-webkit-scrollbar-thumb{background:var(--border2);}
+ 
+.power-system{background:linear-gradient(135deg,rgba(239,35,60,.15),rgba(180,20,40,.2));border:2px solid rgba(239,35,60,.6);border-radius:6px;padding:24px;margin-bottom:2rem;position:relative;box-shadow:0 0 40px rgba(239,35,60,.2),inset 0 0 60px rgba(239,35,60,.05);}
+.power-system::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--c-enric),#ff3349,var(--c-jacob),#ff5566,var(--c-jay),var(--c-ado),var(--c-alex),var(--c-enric));}
+.power-system::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--c-enric),#ff3349,var(--c-jacob),#ff5566,var(--c-jay),var(--c-ado),var(--c-alex),var(--c-enric));}
+.power-system-title{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:4px;color:var(--c-enric);margin-bottom:16px;display:flex;align-items:center;gap:12px;text-shadow:0 0 20px rgba(239,35,60,.5);}
+.power-system-title::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(239,35,60,.5),transparent);}
+.power-system-content{font-family:'Crimson Pro',serif;font-size:14px;line-height:1.85;color:var(--text2);}
+.power-system-content p{margin-bottom:12px;}
+.power-system-content strong{color:var(--text);font-weight:600;}
+.power-system-content .ps-header{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:3px;color:var(--c-enric);text-transform:uppercase;margin:16px 0 8px;padding-bottom:4px;border-bottom:1px solid rgba(239,35,60,.3);}
+.power-system-content .ps-domain{background:rgba(131,56,236,.1);border:1px solid rgba(131,56,236,.3);border-radius:4px;padding:10px 12px;margin:10px 0;}
+.power-system-content .ps-domain-alex{background:rgba(255,110,180,.1);border:1px solid rgba(255,110,180,.3);border-radius:4px;padding:10px 12px;margin:10px 0;}
+.power-system-content .ps-domain-enric{background:rgba(239,35,60,.1);border:1px solid rgba(239,35,60,.3);border-radius:4px;padding:10px 12px;margin:10px 0;}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+  <div class="header-eyebrow">Incident Championship · V7 Director's Remaster · CORE System · Twenty-Five Phases · Three-Way Domain Clash</div>
+  <div class="header-title">DEATH<br><span>BATTLE</span></div>
+  <div class="header-sub">Free For All · Elimination · CORE Break Counts · Three-Way Domain Clash · Multiversal+ Scaling · Elysium Override vs Divine Narrative vs Paradox Theater · Made By Jay Cart · v7 · </div>
+  <div class="header-line"></div>
+</div>
+
+<div class="power-system">
+  <div class="power-system-title">ARENA POWER SYSTEM · MULTIVERSAL SCALING</div>
+  <div class="power-system-content">
+    <div class="ps-header">ARENA CALIBRATION: MULTIVERSAL (1-A+)</div>
+    <p>The arena operates at <strong>Multiversal+</strong> scaling by default, capable of stopping forces that operate across infinite timelines. However, when damage exceeds standard parameters, the arena adapts and scales up to <strong>1-A (Outerversal)</strong> to contain the conflict. Characters are boosted to Multiversal+ to participate meaningfully.</p>
+    
+    <div class="ps-header">HP · Physical Durability</div>
+    <p>Each fighter has an HP bar tracking physical health. When it hits zero, they are eliminated. HP does not come back unless a specific ability restores it.</p>
+    
+    <div class="ps-header">CORE · Identity Meter</div>
+    <p>Each fighter carries a CORE tied to their defining trait. Leaning into your nature builds it. Fighting against it drains it. Higher CORE means stronger output across the board. It is the soul of the system.</p>
+    
+    <div class="ps-header">Secondary Meters</div>
+    <p><strong>Alex:</strong> Morale track that collapses under grief until a darker self takes over. <strong>Breezy:</strong> Return by Death charge (starts 50%, loses 10% each use). <strong>Consume:</strong> Hunger meter that builds only from taking damage. <strong>Noah:</strong> Jackpot window that opens once and severs mortality.</p>
+    
+    <div class="ps-header">Passives</div>
+    <p>Passives run automatically in the background without requiring action. Some fighters build power just by existing, laughing, or being underestimated. They cannot be turned off.</p>
+    
+    <div class="ps-header">Ultimates</div>
+    <p>Ultimates are limited or heavily cooldown-gated. When triggered they usually cause a dramatic CORE spike or restructure the fight entirely. They are not casual moves.</p>
+    
+    <div class="ps-header">LARP and Perfect Copy · Alex</div>
+    <p>Alex can poorly imitate abilities using the LARP mechanic, rolling with advantage (3d6 keep highest) to determine execution quality. Once per fight, saying <strong>"Let's LARP"</strong> executes a perfect copy at full power.</p>
+    
+    <div class="ps-header">Conditional Abilities</div>
+    <p>Some abilities require conditions: Ado's Echo Copy requires hearing an attack stated AND collecting five voices (including his own) saying the same phrase together. The Something Just Like This OST requires Jay and Ash sync threshold.</p>
+    
+    <div class="ps-header">Core Philosophy</div>
+    <p>Identity is power. The burger is Jacob. The laughter is Noah. The story is Enric. The grief is Jay. These are not metaphors. They are the mechanics.</p>
+    
+    <div class="ps-header">BREEZY · The Waifu Sovereign</div>
+    <p><strong>Aura Monster - Infinite Stairs:</strong> Manifest infinite stairs anytime, climb them freely. <strong>Waifu Aura:</strong> All present feel his anime waifus (female/femboys only). <strong>Return by Death:</strong> Usable multiple times but loses 10% each use (50% → 40% → 30%...). <strong>Weapon:</strong> Katanas of the Fallen - spectral blades forged from the dreams of waifus who never got their happy ending. Each carries the weight of a thousand regrets.</p>
+    
+    <div class="ps-domain">
+      <strong>ADO · Domain Expansion: "Digital Ringleader: Paradox Reflection Theater"</strong><br>
+      Transforms arena into a glitching stage where Ado becomes host and rewrites the fight. Assigns roles: himself "Main Character" (boosted), opponents forced into "Antagonist" or "Side Character" (weakened). <strong>Contradiction Engine:</strong> Flip outcomes - damage into healing, defense into vulnerability. <strong>Reflection Field:</strong> Store all incoming damage, release when chosen. <strong>Script Drift:</strong> Opponents' actions become predictable. <strong>Final Act:</strong> "Run It Back" - unleash all stored attacks and reversed effects simultaneously.
+    </div>
+    
+    <div class="ps-domain-alex">
+      <strong>ALEX · Domain Expansion: "Elysium Override: Infinite Roll Collapse"</strong><br>
+      Arena fractures into overlapping realities - different outcomes playing out simultaneously. <strong>Dice Authority:</strong> All abilities must pass through rolls. <strong>Loaded Dice:</strong> Alex subtly skews results over time. <strong>Perfect Copy Theater:</strong> Replicate any ability (unstable rolls or flawless once per sequence). <strong>Existence Degradation:</strong> Failed actions/hesitation causes opponents to lose presence, attacks weaken, forms become unstable. <strong>Reality Audit:</strong> Punishes opponent inconsistencies. <strong>Stat Overdrive:</strong> Convert Logic/Volition into prediction, resistance, control. <strong>Fragmented Timeline Core:</strong> Collapse timelines into most favorable version. <strong>Final Roll:</strong> "All or Nothing" - if successful, time resets to domain start while retaining ALL stacked advantages.
+    </div>
+    
+    <div class="ps-domain-enric">
+      <strong>ENRIC · Domain Expansion: "Divine Narrative: The Ending Was Already Written"</strong><br>
+      Arena transforms into tragic story divided into "chapters" that progress automatically. <strong>Narrative Authority:</strong> Enforces linear story - no branching paths allowed. <strong>Divine Narrative Zenith:</strong> His narration manifests into reality, stronger with complexity/emotion. <strong>Endless Tragedy:</strong> Emotional suffering amplifies all damage. <strong>Tragic Inevitability:</strong> Declarations manifest as unavoidable futures. <strong>Chapter System:</strong> Major events trigger at phase ends, escalating stakes. <strong>Character Regression:</strong> Force opponents into weaker states. <strong>Fourth Wall Breach:</strong> Enric is aware of being in a story - can reference past events and anticipate future outcomes.
+    </div>
+  </div>
+</div>
+
+<div class="fighters-grid">
+
+  <div class="fighter-card" id="card-jacob" style="--accent:var(--c-jacob)">
+    <div class="fighter-header">
+      <div><div class="fighter-name" style="color:var(--c-jacob)">JACOB</div><div class="fighter-title-small">The Burger Apostle · Logic of Chaos</div></div>
+      <div class="fighter-badge" style="color:var(--c-jacob);border-color:var(--c-jacob);background:rgba(212,160,23,.08)">APOSTLE</div>
+    </div>
+    <div class="hp-row"><span class="hp-label">HP</span><span class="hp-num" id="hp-jacob">100</span></div>
+    <div class="hp-track"><div class="hp-fill" id="bar-jacob" style="width:100%;background:var(--c-jacob)"></div></div>
+    <div class="core-row"><span class="core-label">CORE · BURGER</span><span class="core-num" id="core-jacob" style="color:var(--c-jacob)">80</span></div>
+    <div class="core-track"><div class="core-fill" id="corebar-jacob" style="width:80%;background:var(--c-jacob)"></div></div>
+    <div class="fighter-abilities">
+      <span class="ability-tag">Burger Frequency</span><span class="ability-tag">Power of Kids</span>
+      <span class="ability-tag">Trails (Partial)</span><span class="ability-tag">Renne Summon</span>
+      <span class="ability-tag">Nadia Festival</span><span class="ability-tag">Passive: Ignored = Stronger</span>
+    </div>
+    <div class="status-badge s-alive" id="status-jacob">ACTIVE</div>
+  </div>
+
+  <div class="fighter-card" id="card-jayash" style="--accent:var(--c-jay)">
+    <div class="fighter-header">
+      <div><div class="fighter-name" style="color:var(--c-jay)">JAY + ASH</div><div class="fighter-title-small">The Israeli Dual Wielders</div></div>
+      <div class="fighter-badge" style="color:var(--c-jay);border-color:var(--c-jay);background:rgba(58,134,255,.08)">DUAL WIELD</div>
+    </div>
+    <div class="hp-row"><span class="hp-label">HP</span><span class="hp-num" id="hp-jayash">100</span></div>
+    <div class="hp-track"><div class="hp-fill" id="bar-jayash" style="width:100%;background:var(--c-jay)"></div></div>
+    <div class="core-row"><span class="core-label">CORE · RAGE / CLARITY</span><span class="core-num" id="core-jayash" style="color:var(--c-jay)">50</span></div>
+    <div class="core-track"><div class="core-fill" id="corebar-jayash" style="width:50%;background:var(--c-jay)"></div></div>
+    <div class="fighter-abilities">
+      <span class="ability-tag">Star of David Blast</span><span class="ability-tag">Netanyahu Luck</span>
+      <span class="ability-tag">10-Scroll Aura</span><span class="ability-tag">Subahibi Archive (Ash)</span>
+      <span class="ability-tag">Solo Leveling (Ash)</span><span class="ability-tag">Terraria Mode (Ash)</span>
+      <span class="ability-tag">Something Just Like This</span><span class="ability-tag">Spiral Power (Jay)</span>
+      <span class="ability-tag">Passive: Pain = Power</span>
+    </div>
+    <div class="status-badge s-alive" id="status-jayash">ACTIVE · DUO</div>
+  </div>
+
+  <div class="fighter-card" id="card-noah" style="--accent:var(--c-noah)">
+    <div class="fighter-header">
+      <div><div class="fighter-name" style="color:var(--c-noah)">NOAH</div><div class="fighter-title-small">The Transcended Cacophonist</div></div>
+      <div class="fighter-badge" style="color:var(--c-noah);border-color:var(--c-noah);background:rgba(6,214,160,.08)">TRANSCENDED</div>
+    </div>
+    <div class="hp-row"><span class="hp-label">HP</span><span class="hp-num" id="hp-noah">100</span></div>
+    <div class="hp-track"><div class="hp-fill" id="bar-noah" style="width:100%;background:var(--c-noah)"></div></div>
+    <div class="core-row"><span class="core-label">CORE · LAUGHTER</span><span class="core-num" id="core-noah" style="color:var(--c-noah)">70</span></div>
+    <div class="core-track"><div class="core-fill" id="corebar-noah" style="width:70%;background:var(--c-noah)"></div></div>
+    <div class="fighter-abilities">
+      <span class="ability-tag">Eternal Laughter</span><span class="ability-tag">Panty-Forged Transcendence</span>
+      <span class="ability-tag">Jackpot (Emergency)</span><span class="ability-tag">Cacophony Domain</span>
+      <span class="ability-tag">Passive: Cannot Stop Laughing</span>
+    </div>
+    <div class="status-badge s-alive" id="status-noah">ACTIVE</div>
+  </div>
+
+  <div class="fighter-card" id="card-enric" style="--accent:var(--c-enric)">
+    <div class="fighter-header">
+      <div><div class="fighter-name" style="color:var(--c-enric)">ENRIC</div><div class="fighter-title-small">The @everyone Prophet · Author of Fate</div></div>
+      <div class="fighter-badge" style="color:var(--c-enric);border-color:var(--c-enric);background:rgba(239,35,60,.08)">PROPHET</div>
+    </div>
+    <div class="hp-row"><span class="hp-label">HP</span><span class="hp-num" id="hp-enric">100</span></div>
+    <div class="hp-track"><div class="hp-fill" id="bar-enric" style="width:100%;background:var(--c-enric)"></div></div>
+    <div class="core-row"><span class="core-label">CORE · NARRATIVE</span><span class="core-num" id="core-enric" style="color:var(--c-enric)">80</span></div>
+    <div class="core-track"><div class="core-fill" id="corebar-enric" style="width:80%;background:var(--c-enric)"></div></div>
+    <div class="fighter-abilities">
+      <span class="ability-tag">Domain: Divine Narrative</span><span class="ability-tag">Fata Linear Story Blast</span>
+      <span class="ability-tag">Billions Must Read Aura</span><span class="ability-tag">Divine Narrative Zenith</span>
+      <span class="ability-tag">Vocabulary Escalation</span><span class="ability-tag">Mediatok Review</span>
+      <span class="ability-tag">Search Up All Fiction</span><span class="ability-tag">Chapter System</span>
+      <span class="ability-tag">Story Always Progresses</span>
+    </div>
+    <div class="status-badge s-alive" id="status-enric">ACTIVE · NARRATIVE ACTIVE</div>
+  </div>
+
+  <div class="fighter-card" id="card-ado" style="--accent:var(--c-ado)">
+    <div class="fighter-header">
+      <div><div class="fighter-name" style="color:var(--c-ado)">ADO</div><div class="fighter-title-small">The Digital Ringleader · Paradox Master</div></div>
+      <div class="fighter-badge" style="color:var(--c-ado);border-color:var(--c-ado);background:rgba(131,56,236,.08)">RINGLEADER</div>
+    </div>
+    <div class="hp-row"><span class="hp-label">HP</span><span class="hp-num" id="hp-ado">100</span></div>
+    <div class="hp-track"><div class="hp-fill" id="bar-ado" style="width:100%;background:var(--c-ado)"></div></div>
+    <div class="core-row"><span class="core-label">CORE · CONTRADICTION</span><span class="core-num" id="core-ado" style="color:var(--c-ado)">60</span></div>
+    <div class="core-track"><div class="core-fill" id="corebar-ado" style="width:60%;background:var(--c-ado)"></div></div>
+    <div class="fighter-abilities">
+      <span class="ability-tag">Domain: Paradox Theater</span><span class="ability-tag">TADC Geometry</span>
+      <span class="ability-tag">Geometry Dash</span><span class="ability-tag">Mafia Summon x5</span>
+      <span class="ability-tag">Echo Copy (5 voices)</span><span class="ability-tag">Permanent Arsenal</span>
+      <span class="ability-tag">Italian Brainrot Mode</span><span class="ability-tag">Oh Nah (reflect)</span>
+      <span class="ability-tag">Jacob Seesaw (ACTIVE)</span><span class="ability-tag">Must Oppose Something</span>
+    </div>
+    <div class="status-badge s-alive" id="status-ado">ACTIVE · RINGLEADER MODE</div>
+  </div>
+
+  <div class="fighter-card" id="card-alex" style="--accent:var(--c-alex)">
+    <div class="fighter-header">
+      <div><div class="fighter-name" style="color:var(--c-alex)">ALEX</div><div class="fighter-title-small">Existent / Nonexistent · Dice God</div></div>
+      <div class="fighter-badge" style="color:var(--c-alex);border-color:var(--c-alex);background:rgba(255,110,180,.08)" id="alex-badge">EXISTENT</div>
+    </div>
+    <div class="hp-row"><span class="hp-label">HP</span><span class="hp-num" id="hp-alex">100</span></div>
+    <div class="hp-track"><div class="hp-fill" id="bar-alex" style="width:100%;background:var(--c-alex)"></div></div>
+    <div class="core-row"><span class="core-label">MORALE</span><span class="core-num" id="core-alex" style="color:var(--c-alex)">100</span></div>
+    <div class="morale-track"><div class="morale-fill" id="corebar-alex" style="width:100%"></div></div>
+    <div class="fighter-abilities">
+      <span class="ability-tag">Logic (piece things together)</span><span class="ability-tag">Volition (mental fortitude)</span>
+      <span class="ability-tag">Elysium Stats</span><span class="ability-tag">LARP 3d6 (ADV)</span>
+      <span class="ability-tag">Perfect Copy x1</span><span class="ability-tag">Revolver x6</span>
+      <span class="ability-tag">Void Form</span><span class="ability-tag">Domain: Elysium Override</span>
+      <span class="ability-tag">Passive: Loaded Dice</span>
+    </div>
+    <div class="status-badge s-special" id="status-alex">EXISTENT · 100 MORALE · ROLLING</div>
+  </div>
+
+  <div class="fighter-card" id="card-consume" style="--accent:var(--c-consume)">
+    <div class="fighter-header">
+      <div><div class="fighter-name" style="color:var(--c-consume)">CONSUME</div><div class="fighter-title-small">The Silent Colossus</div></div>
+      <div class="fighter-badge" style="color:var(--c-consume);border-color:var(--c-consume);background:rgba(0,150,199,.08)">LURKER</div>
+    </div>
+    <div class="hp-row"><span class="hp-label">HP</span><span class="hp-num" id="hp-consume">65</span></div>
+    <div class="hp-track"><div class="hp-fill" id="bar-consume" style="width:65%;background:var(--c-consume)"></div></div>
+    <div class="core-row"><span class="core-label">CORE · HUNGER</span><span class="core-num" id="core-consume" style="color:var(--c-consume)">40</span></div>
+    <div class="core-track"><div class="core-fill" id="corebar-consume" style="width:40%;background:var(--c-consume)"></div></div>
+    <div class="fighter-abilities">
+      <span class="ability-tag">46/70000 Messages</span><span class="ability-tag">Compressed Silence</span>
+      <span class="ability-tag">Elite Lurk Burst</span><span class="ability-tag">Abyssal Maw (Ultimate)</span>
+      <span class="ability-tag">Passive: Everything Can Be Eaten</span>
+    </div>
+    <div class="status-badge s-alive" id="status-consume">ACTIVE · SILENT</div>
+  </div>
+
+  <div class="fighter-card" id="card-breezy" style="--accent:var(--c-breezy)">
+    <div class="fighter-header">
+      <div><div class="fighter-name" style="color:var(--c-breezy)">BREEZY</div><div class="fighter-title-small">The Waifu Sovereign · Katanas of the Fallen</div></div>
+      <div class="fighter-badge" style="color:var(--c-breezy);border-color:var(--c-breezy);background:rgba(247,37,133,.08)">WAIFU KING</div>
+    </div>
+    <div class="hp-row"><span class="hp-label">HP</span><span class="hp-num" id="hp-breezy">100</span></div>
+    <div class="hp-track"><div class="hp-fill" id="bar-breezy" style="width:100%;background:var(--c-breezy)"></div></div>
+    <div class="core-row"><span class="core-label">CORE · FLOW</span><span class="core-num" id="core-breezy" style="color:var(--c-breezy)">50</span></div>
+    <div class="core-track"><div class="core-fill" id="corebar-breezy" style="width:50%;background:var(--c-breezy)"></div></div>
+    <div class="rbd-row"><span class="core-label">RETURN BY DEATH</span><span class="core-num" id="rbd-breezy" style="color:var(--c-breezy)">50%</span></div>
+    <div class="rbd-track"><div class="rbd-fill" id="rbdbar-breezy" style="width:50%"></div></div>
+    <div class="fighter-abilities">
+      <span class="ability-tag">Katanas of the Fallen</span><span class="ability-tag">Infinite Stairs (Aura Monster)</span>
+      <span class="ability-tag">Waifu Aura (Everyone Feels)</span><span class="ability-tag">Multi-Waifu Arsenal</span>
+      <span class="ability-tag">Zero Contact (Ultimate)</span><span class="ability-tag">Return by Death (xN)</span>
+      <span class="ability-tag">Invisibility (cooldown)</span><span class="ability-tag">Time Stop (cooldown)</span>
+      <span class="ability-tag">Flow Cannot Be Forced</span>
+    </div>
+    <div class="status-badge s-alive" id="status-breezy">ACTIVE · STAIRS MANIFESTING</div>
+  </div>
+
+  <div class="fighter-card" id="card-jeon" style="--accent:var(--c-jeon)">
+    <div class="fighter-header">
+      <div><div class="fighter-name" style="color:var(--c-jeon)">JEON</div><div class="fighter-title-small">The Eternal Hype Man</div></div>
+      <div class="fighter-badge" style="color:var(--c-jeon);border-color:var(--c-jeon);background:rgba(251,133,0,.08)">SUPPORT</div>
+    </div>
+    <div class="hp-row"><span class="hp-label">HP</span><span class="hp-num" id="hp-jeon">100</span></div>
+    <div class="hp-track"><div class="hp-fill" id="bar-jeon" style="width:100%;background:var(--c-jeon)"></div></div>
+    <div class="core-row"><span class="core-label">CORE · SPIRIT</span><span class="core-num" id="core-jeon" style="color:var(--c-jeon)">90</span></div>
+    <div class="core-track"><div class="core-fill" id="corebar-jeon" style="width:90%;background:var(--c-jeon)"></div></div>
+    <div class="fighter-abilities">
+      <span class="ability-tag">Complement Heals</span><span class="ability-tag">Team Join</span>
+      <span class="ability-tag">+DMG vs Jacob (weakness)</span><span class="ability-tag">Persona Evoker</span>
+      <span class="ability-tag">Spirit Unleashed (Amplified)</span><span class="ability-tag">Passive: Others Make Him Stronger</span>
+    </div>
+    <div class="status-badge s-alive" id="status-jeon">ACTIVE · HAPPY TO BE HERE</div>
+  </div>
+
+</div>
+
+<div class="controls">
+  <button class="btn-main" id="btn-next" onclick="nextPhase()">BEGIN BATTLE</button>
+  <button class="btn-reset" onclick="resetBattle()">RESET</button>
+  <span class="phase-indicator" id="phase-indicator">PHASE 0 / 25</span>
+</div>
+
+<div class="battle-log" id="battle-log"></div>
+
+<div class="crown-section" id="crown-section">
+  <div class="crown-eyebrow">Undisputed Champion · Incident Championship · V7 · Three-Way Domain Clash Victor</div>
+  <div class="crown-name">ENRIC FATA</div>
+  <div class="crown-title">The @everyone Prophet · Divine Narrative Master · He Survived Three Domain Expansions Colliding</div>
+  <div class="crown-hp">FINAL HP: 38 · Narrative CORE: 100 · Survived Elysium Override · Survived Paradox Theater · Never Stopped Crying</div>
+  <div class="crown-quote">"He ran into the center of the arena on the first second and he did not stop. Not when Jacob fell. Not when Jeon fell. Not when Ash was taken from the arena on a stretcher. Not when Jay gave everything he had left and it still was not enough. Not when three domain expansions collided and reality broke. Not when the paradox locked everything in an infinite loop. He broke his own domain to escape. He rewrote the ending. He was always going to be the last one standing. But nobody knew that until it was over. The story was always his. The dice confirmed it. The paradox proved it. The narrative was inevitable."</div>
+  <div class="crown-fallen">In memory of Jacob · Jeon · Ash · Jay · Breezy · Consume · Alex · Ado · Noah</div>
+  <div class="crown-final">BILLIONS MUST READ FATA · THE LINEAR STORY WINS EVERYTHING · THE THREE-WAY DOMAIN CLASH IS LEGEND</div>
+
+  <div class="epilogue-section">
+    <div class="epilogue-eyebrow">[ AFTER INCIDENT · MEMORIAL LOG ]</div>
+    <div class="epilogue-entry"><span class="epilogue-name" style="color:var(--c-jacob)">Jacob</span>His last post is still up. Jeon's compliment is still in the thread. Nobody deleted it. The burger was his, not borrowed, not lore-backed, not anything other than exactly what he decided it was. He fell with forty-five posts on the server and a phone in his hand and a Trails connection that cost him more than it gave. He knew the cost. He went anyway. That was Jacob.</div>
+    <div class="epilogue-entry"><span class="epilogue-name" style="color:var(--c-jeon)">Jeon</span>His complement heals ran for three seconds after he died. Automatic. Unconditional. Even then. He never started a fight in his life. He was never going to. He used the last thing he had to protect the people still standing and the people still standing carried it. The arena felt colder after he left. Everyone noticed. Nobody said it out loud.</div>
+    <div class="epilogue-entry"><span class="epilogue-name" style="color:var(--c-jay)">Ash</span>Jay never opened the Archive for months. When he did, the first entry was already bookmarked. Ash had bookmarked it before the battle. Before. He knew. He always knew. There is a difference between sacrificing yourself and getting killed keeping someone alive. Ash got killed keeping Jay alive. The book burned. Jay is still here. Ash would say that is the correct outcome.</div>
+    <div class="epilogue-entry"><span class="epilogue-name" style="color:var(--c-jay)">Jay</span>He held Rent a Girlfriend until he could not hold anything anymore. He was found still holding it. The Spiral Power speech made it into three separate compilations within a week. He did not know about this. He was not awake. The Israeli Aura is embedded in the arena walls now, permanent, part of the infrastructure. The cleanup crew asked if they should remove it. Nobody answered.</div>
+    <div class="epilogue-entry"><span class="epilogue-name" style="color:var(--c-breezy)">Breezy</span>His waifus were still in the arena when the cleanup crew arrived. All of them. Marin. Zero Two. Albedo. Mikasa. Esdeath. Nobody knew how to dismiss them. They stood there for six hours. Marin was the last to leave. His Flow CORE was at maximum when he fell the second time. He was finally, completely, moving the way he always moved when he stopped holding back. It was beautiful. It was not enough.</div>
+    <div class="epilogue-entry"><span class="epilogue-name" style="color:var(--c-consume)">Consume</span>He sent six messages during the battle. The seventh was never sent. They found it in his drafts. It said: 'worth watching.' That was all. He was here the whole time. He was always here. He ate a domain expansion. He ate the space around it. He looked at everyone in the arena when the Abyssal Maw closed and nobody looked back because they were all processing what they had just watched. That was the moment. That was his.</div>
+    <div class="epilogue-entry"><span class="epilogue-name" style="color:var(--c-alex)">Alex</span>The morale ran out. The disco played him out. It was a slow song. The Perfect Copy of Enric's blast was the best thing he ever did and it was also the last. Pour le Revachol. He said it deliberately. He had been saying things deliberately since Phase 1 and he was not about to stop at the end. The Nonexistent took over and spent everything that was left and then there was nothing left to spend. Jay was alone after that the way Jay was alone before Alex was born. Some solitudes are older than the friendships that filled them.</div>
+    <div class="epilogue-entry"><span class="epilogue-name" style="color:var(--c-ado)">Ado</span>The Italian Brainrot echoed in the arena for two full phases after he fell. He would have been delighted. His Jacob Seesaw hit Enric for 28 damage on its chaotic first deployment. He Oh Nah'd a Fata blast and reflected it perfectly. He had been at thirty percent the whole time. He was at one hundred percent at the end and even at one hundred percent he was treating it like a game, because that is who he is, because he has always been one big child who happens to be genuinely very powerful. The rizz never left. It never will.</div>
+    <div class="epilogue-entry"><span class="epilogue-name" style="color:var(--c-noah)">Noah</span>He was still laughing. He was found still laughing. The laughter cracked exactly once during the battle, at the end, at the word masterpiece, when the @everyone landed with the full weight of someone who means every syllable. He did not stop laughing. The crack was not weakness. The crack was recognition. The panties were right about him. They were right about everything.</div>
+    <div class="epilogue-closing">The arena was quiet now.<br>For the first time all day, nobody was talking.<br>The silence was not peace.<br>It was what was left.</div>
+  </div>
+</div>
+
+</div>
+
+<script>
+const phases = [
+{
+  num:"01",title:"THE ARENA ASSEMBLES",sub:"Nine combatants. The sky is the color of a story you haven't finished. Someone is already crying.",
+  entries:[
+    {t:"flavor",tx:"Nine people enter the arena. They all know each other. That is the part that does not get said enough. These are not strangers. They grew up together, talked every day, know each other's sounds and silences. The ground recognizes the weight of what is about to happen before any of them do. The air is very still. That will not last."},
+    {t:"arena-feed",tx:"[ARENA ANNOUNCER: 'LADIES AND GENTLEMEN! NINE COMBATANTS HAVE ENTERED THE ARENA! THIS IS NOT A DRILL! REPEAT: THIS IS NOT A DRILL! THE MULTIVERSAL CALIBRATION IS ENGAGED! EVERYONE SCALE TO MULTIVERSAL+!']"},
+    {t:"arena-feed",tx:"[ARENA FEED: Nine combatants confirmed. CORE meters initialized. Narrative integrity at 100%. We note, for the record, that everyone in this building knows everyone else in this building. This is not a typical conditions scenario.]"},
+    {t:"normal",tx:"Jacob enters with the phone already out. No strategy. No announcement. He is not the kind of person who announces himself. The burger is queued. The Power of Kids radiates from him in waves that do not know they should not be able to do what they are doing - which is exactly what makes them effective. He looks at everyone and nods once. Then he posts the burger. The server architecture of the arena immediately starts running threat assessments."},
+    {t:"spk-jacob",tx:"'burger.'",spk:"jacob"},
+    {t:"arena-feed",tx:"[ARENA ANNOUNCER: 'JACOB HAS ENTERED! THE BURGER IS QUEUED! WE ARE ALREADY RECEIVING MEMETIC DAMAGE REPORTS! THIS MAN HAS NOT EVEN FIRED YET AND WE ARE ALREADY AT THREAT LEVEL TWO!']"},
+    {t:"normal",tx:"The sound goes out once and lands like a warning shot. Seven different power signatures in the arena collectively register it and four of them recalibrate. This is not what they expected from Jacob. This is not the ceiling of what Jacob can do. This is the introduction."},
+    {t:"spk-alex",tx:"Alex watches Jacob post the burger. His dice materialize in his palm - 3d6, loaded, waiting. 'That's not just a meme,' he says quietly. 'That's a philosophy. The more you repeat something, the more real it becomes.' He rolls. Natural 18. 'His Burger CORE is going to be a problem for everyone except me. I've already calculated seventeen ways this ends with him falling. None of them are now.' He pockets the dice. 'Still watching.'",spk:"alex"},
+    {t:"parallel",tx:"Jacob spammed because he believed more was always better. Consume watched from the corner because he knew hunger was patience. These are the same truth from two different directions."},
+    {t:"normal",tx:"Jay and Ash arrive together and will always arrive together. Rent a Girlfriend and Solo Leveling held at their sides. The Israeli Aura ignites at the first step. The arena becomes twenty degrees warmer. They have not done anything yet. The aura does not require permission."},
+    {t:"arena-feed",tx:"[ARENA ANNOUNCER: 'JAY AND ASH! THE ISRAELI DUAL WIELDERS! THE AURA JUST IGNITED AND EVERYONE IN THE BUILDING JUST FELT THEIR BLOOD PRESSURE RISE! THIS IS NOT AN EXAGGERATION! WE HAVE MEDICAL REPORTS!']"},
+    {t:"normal",tx:"Jay's eyes find Alex immediately. Alex is already looking at him. They have known each other since before either of them had a reason to know anything. Jay crosses the arena to stand beside him. Ash watches this and understands it and says nothing because some alliances do not require explanation."},
+    {t:"spk-alex",tx:"Alex extends his hand to Jay. 'You and me. We've done this before.' He rolls three dice. 17. 'Favorable outcome probability: 94%.' He looks at Enric. 'He's already at 82 CORE. Crying and building power simultaneously. That's not normal. That's either genius or madness.' He watches Enric charge. 'Probably both.'",spk:"alex"},
+    {t:"spk-ash",tx:"Ash surveys the battlefield. His Clarity CORE is running. He can already see three possible routes this fight takes. He says nothing. He files the routes. He writes 'there's still one route' in the margin of the Subahibi Archive and closes it. That is not the route he is going to tell anyone about.",spk:"ash"},
+    {t:"normal",tx:"Noah arrives laughing. He has been laughing since before the arena existed. The panty-forged transcendence vibrates at a frequency the arena infrastructure was not calibrated for and the calibration adjusts without being asked. He surveys the field. He finds all of it funny. His Laughter CORE is already at 70 before the first blow lands."},
+    {t:"spk-jeon",tx:"Jeon walks in and immediately breaks into a grin. He sees Jacob and crosses to him first, claps him on the shoulder: 'you are going to do so well today, I mean that.' Jacob heals 8 HP before the battle has even started. Jeon looks around the arena with genuine delight. He is happy to be here. He has never been in a fight in his life and he is going to do everything he can to not start today.",spk:"jeon"},
+    {t:"spk-ado",tx:"'ok ok ok this is SO HYPE. everyone looks amazing. everyone is going to go absolutely off. no cap this might be the most rizzful arena I have ever been in.' He clocks Enric crying. 'aw wait is he okay?? should someone check on him??' Enric fires a warning shot of Fata energy in Ado's direction. 'ok ok he is fine he is MORE than fine. noted noted noted. I am going to copy that energy. wait can I literally copy that energy. that's the Echo Copy, right. I need four more voices.'",spk:"ado"},
+    {t:"breezy-entry",tx:"Breezy ascends the stairs at the arena entrance. He does not run. He does not hurry. He climbs with the measured pace of someone who knows that the aura travels ahead of the body. By the fourth stair, three spectators outside have already felt something they cannot name. By the eighth stair, the air pressure in the arena has changed. He reaches the floor. He surveys his opponents. He extends his hand. Marin Kitagawa steps into the arena. One breath. Then he extends the other hand. Zero Two follows. Two waifus, two seconds, before the battle has officially started. The arena temperature shifts a second time. This one is different from the Israeli Aura. Nobody can explain how. Everyone feels it."},
+    {t:"consume-entry",tx:"Consume is already in the arena. Nobody saw him enter. Nobody is sure when he arrived. He is standing by the far wall with the stillness of someone for whom standing still is not a choice but a state of being. 70,000 messages could have been sent in the time that has passed since this arena was built. 46 of them were his. He does not speak. He watches. His Hunger CORE runs on silence and he has been building it since before any of them knew this fight was happening."},
+    {t:"spk-enric",tx:"Enric has been fighting since before anyone else arrived. He has been in the arena for four minutes, charging the Divine Narrative Zenith, tears streaming, because every second not spent telling people about Fata Morgana is a second wasted. The @everyone shockwave when everyone finally entered was the first move of the battle and it landed before anyone could prepare for it.",spk:"enric"},
+    {t:"critical",tx:"Enric's opening @everyone shockwave: all combatants -8. Jeon complement heal offsets Jacob's damage entirely. Battle begins. CORE meters live.",dmg:[{l:"All -8",c:"dc-red"},{l:"Jacob: Jeon +8",c:"dc-orange"},{l:"ENRIC: FIRST BLOOD",c:"dc-red"}]},
+  ],
+  hp:{jacob:100,jayash:92,noah:92,enric:100,ado:92,alex:92,consume:57,breezy:92,jeon:100},
+  core:{jacob:80,jayash:50,noah:72,enric:82,ado:62,alex:100,consume:42,breezy:55,jeon:92},
+  dead:[],
+  st:{jacob:"ACTIVE",jayash:"ACTIVE · DUO",noah:"ACTIVE",enric:"ACTIVE · FIGHTING",ado:"rizz check",alex:"EXISTENT · ASSESSING",consume:"ACTIVE · SILENT",breezy:"ACTIVE · MARIN+ZEROTWO",jeon:"ACTIVE · HAPPY TO BE HERE"}
+},
+
+{
+  num:"02",title:"FIRST BLOOD · THE EXCHANGE",sub:"Breezy Deploys. Jacob Gets Serious. Consume Is Targeted. He Survives.",
+  entries:[
+    {t:"flavor",tx:"The arena has decided it is serious now. Six separate power signatures are active simultaneously and the overlap between them is making the air do things air is not supposed to do. Jacob's Burger CORE is building. Enric's Narrative CORE is already at 85. These are not the numbers anyone projected."},
+    {t:"arena-feed",tx:"[ARENA ANNOUNCER: 'WE HAVE ACTIVE POWER SIGNATURES FROM SIX COMBATANTS SIMULTANEOUSLY! THE ARENA IS EXPERIENCING STRUCTURAL STRAIN! WE ARE OPERATING AT MULTIVERSAL+ CALIBRATION BUT THIS IS TESTING OUR LIMITS!']"},
+    {t:"spk-jacob",tx:"Jacob fires. Burger burger burger burger. The sound goes out seventeen times before he stops. The Power of Kids amplifies each post with the uncontainable warmth of energy that does not know the word impossible. The server architecture of the arena files seventeen incident reports. The CORE meter spikes. Jacob does not look like someone who is warming up. He looks like someone who is explaining something. He is explaining what the burger actually is. Most of them are about to learn.",spk:"jacob"},
+    {t:"arena-feed",tx:"[ARENA ANNOUNCER: 'SEVENTEEN BURGER POSTS! IN TWENTY SECONDS! JACOB IS LITERALLY OVERWHELMING OUR MEMETIC DEFENSE SYSTEMS! SOMEONE PLEASE EXPLAIN TO ME HOW THIS IS POSSIBLE WITHOUT A DOMAIN EXPANSION!']"},
+    {t:"spk-alex",tx:"Alex rolls three dice. 15. 'Burger Frequency is doing something to the arena's infrastructure. Visual Calculus shows seventeen branching attack vectors forming from a single sound.' He calculates rapidly. 'Each post generates a 4% power increase stack. After seventeen posts, Jacob's CORE should be at 96. But the system is capping him at 88.' He pauses. 'The arena is fighting back. Interesting.' He rolls again. 18. 'Favorable outcome confirmed. He's going to break something important soon.'",spk:"alex"},
+    {t:"arena-feed",tx:"[ARENA FEED: Jacob's Burger output has exceeded projected memetic thresholds at 2 minutes 14 seconds. We revise our threat assessment. We revise it significantly.]"},
+    {t:"spk-ado",tx:"'WAIT,' Ado shouts, watching the server pressure from the burger posts, 'is he literally breaking the arena?? he is LITERALLY breaking the arena. ok ok ok. Geometry Dash time. and also - OH NAH.' He activates Oh Nah on one of Jacob's incoming burger volleys. The timing is almost perfect. The volley stalls, flickers, then redirects. It clips Ado instead of landing full damage. 'ok the Oh Nah almost worked. the ALMOST is important. I am completely fine. I have the rizz and also survival instincts.'",spk:"ado"},
+    {t:"arena-feed",tx:"[ARENA ANNOUNCER: 'ADO HAS ACTIVATED OHS NAH! WE HAVE NEVER SEEN THIS MOVE BEFORE! THE BURGER VOLLEY HAS BEEN... PARTIALLY DEFLECTED? ADO IS STILL TAKING DAMAGE! THIS IS EITHER A FAILURE OR A FEAT!]"},
+    {t:"breezy-entry",tx:"Breezy extends his hand. Not Marin this time. Marin repositions left, Zero Two takes the center, and he reaches for a third: Albedo materializes from the slow deliberate motion of his fingertips. Three waifus. Three vectors. The arena camera doesn't know where to point. He sends Zero Two toward Noah. Noah laughs at her. She does not care. Zero Two deals 20 damage with the specific indifference of someone who has seen worse than a laughing green-haired man. Marin takes the flank. Albedo holds center and applies pressure to Enric for 14. Breezy himself has not been touched yet. He is in the middle of this chaos and he has not been touched once."},
+    {t:"arena-feed",tx:"[ARENA ANNOUNCER: 'BREEZY HAS DEPLOYED THREE WAIUFS! THIS IS UNPRECEDENTED MULTI-SUMMON TECHNIQUE! THE AUDIENCE IS REPORTING FEELING SOMETHING THEY CANNOT NAME! WE ARE LITERALLY TRACKING EMOTIONAL RESONANCE WAVES!']"},
+    {t:"spk-alex",tx:"Alex watches Breezy deploy his waifus. 'Infinite Stairs. Waifu Aura. These are not in the original parameters.' He rolls again. 16. 'Breezy's Flow CORE is building passively from the aura effect. Everyone in the arena is feeling something they cannot name. That's a 5% passive CORE gain per minute for him.' He files this away. 'And the Katanas of the Fallen are somewhere. Waiting. That's the weapon he hasn't used yet.'",spk:"alex"},
+    {t:"parallel",tx:"Breezy vs Noah: perfect calculated calm versus absolute laughing chaos. One controlled everything. One found everything funny. In twelve phases they will stand across from each other in the middle of what remains and it will be the most interesting fight nobody is watching."},
+    {t:"spk-jeon",tx:"Jeon has been moving around the edges of the fight. He reaches Jacob and says something about how the burger posts are genuinely creative and underrated, and heals 10 HP. He reaches Jay, tells him his form looks incredible, heals 8. He reaches Ash and pauses. He has something specific to say to Ash. He says it. Ash heals 9. Jeon does not attack anyone. He does not intend to.",spk:"jeon"},
+    {t:"consume-entry",tx:"Three combatants target Consume simultaneously. Noah's laugh shockwave. Ado's mafia summon. Breezy, briefly invisible, repositioning to land an angle. Consume takes all three and stands there. His Hunger CORE climbs with each hit. The 46-message power absorbs the impact with the quiet completeness of something that has been waiting so long that waiting has become a form of strength. He takes 22 damage and stays exactly where he is. Nobody says anything. This is what patience looks like from the outside."},
+    {t:"arena-feed",tx:"[ARENA ANNOUNCER: 'WAIT WAIT WAIT! CONSUME HAS TAKEN THREE SIMULTANEOUS ATTACKS AND HAS NOT MOVED! THIS IS THE TWELFTH TIME TODAY HE HAS BEEN TARGETED AND HE IS STILL STANDING! WHO IS THIS PERSON!]"},
+    {t:"alex-stat",tx:"[EXISTENT ALEX]\n[LOGIC: Piece this together. Jacob's Burger CORE is at 88 and rising. Consume's Hunger CORE is building from being hit. Noah's Laughter CORE is already at 75 without him doing anything specific. Three people are passively building power while everyone else actively spends it. This is the structure.]\n[VISUAL CALCULUS: Jay and Ash coordinating without speaking. Sync rate: 94%. The OST has not activated yet. When it does, the power curve will bend.]\n[HALF LIGHT: The orange one is healing people and not fighting. Either irrelevant or the most important person in the room. He is not irrelevant.]\n[VOLITION: The dice are loaded in my favor. I can feel it.]\n[ALEX: Good.]"},
+    {t:"critical",tx:"Jacob burger barrage: Jay+Ash -12, Ado -14. Ado GD + Oh Nah deflect: Jacob -9. Breezy triple waifu: Noah -20, Enric -14. Noah laugh shockwave: Consume -8. Ado mafia: Consume -7. Breezy flank: Consume -7. Jeon heals: all +6.",dmg:[{l:"Jay+Ash -12",c:"dc-red"},{l:"Ado -14",c:"dc-red"},{l:"Jacob -9",c:"dc-red"},{l:"Noah -20 (Zero Two)",c:"dc-pink"},{l:"Enric -14 (Albedo)",c:"dc-pink"},{l:"Consume -22 total",c:"dc-red"},{l:"Jeon heals: +6 all",c:"dc-orange"}]},
+  ],
+  hp:{jacob:97,jayash:80,noah:72,enric:86,ado:78,alex:92,consume:35,breezy:92,jeon:100},
+  core:{jacob:88,jayash:55,noah:76,enric:85,ado:65,alex:98,consume:52,breezy:65,jeon:94},
+  dead:[],
+  st:{jacob:"ACTIVE · BUILDING",jayash:"ACTIVE · DUO",noah:"ACTIVE",enric:"ACTIVE · FIGHTING",ado:"Oh Nah active",alex:"EXISTENT · JAY ALLIANCE",consume:"ACTIVE · STILL STANDING",breezy:"ACTIVE · 3 WAIFUS",jeon:"ACTIVE · HEALING"}
+},
+
+{
+  num:"03",title:"THE WEIGHT OF OLD BOOKS · TERRARIA MODE",sub:"Something Just Like This Builds. Ash Breaks Reality Into 2D. Everyone Struggles Except Ash.",
+  entries:[
+    {t:"flavor",tx:"There is a sound that precedes the Something Just Like This OST. It is not the song. It is the feeling of two people moving so completely in alignment that the universe starts preparing the soundtrack before the first note is needed."},
+    {t:"normal",tx:"Jay and Ash move into formation. The Israeli Aura reaches full idle power. The Star of David Blast charges. Both of them behind it for the first time this phase. The counter-volley hits Enric for 22. Enric takes it and fires back immediately. He has been firing back immediately since Phase 1."},
+    {t:"spk-ash",tx:"Ash opens the Subahibi Archive partially and deploys it at Ado. Then he looks at the arena. His Clarity CORE is at 80. He can see it - the shapes, the angles, all of it. He says, very quietly: 'there's still one route.' He reaches for Terraria Mode.",spk:"ash"},
+    {t:"ultimate",tx:"TERRARIA MODE ACTIVATED · ASH\nThe arena goes 2D.\nNot metaphorically. Not partially. Completely.\nEvery dimension of depth collapses into a single flat plane. The combatants become sprites. The arena becomes a pixel environment. The physics shift. The damage calculations shift. Everything that depended on three-dimensional movement becomes wrong.\nEveryone struggles.\nAsh excels."},
+    {t:"normal",tx:"In the 2D space, Ash's understanding of the Archive - the way he processes branching paths and narrative structures - translates directly into combat advantage. He sees every hitbox. He navigates the pixel terrain with the confidence of someone who has been reading this kind of story their whole life and knows how it moves. His damage output doubles in this space. He fires at Ado, at Enric, at everything he can reach, moving in clean perpendicular lines that the 2D physics rewards."},
+    {t:"breezy-entry",tx:"Breezy's Flow CORE breaks the moment the arena goes flat. The smooth three-dimensional movement that defines him is gone. He is working in two axes instead of three. His waifus recalibrate slower than he does. Zero Two moves correctly after four seconds; Albedo takes seven; Marin, veteran of the most terrain conditions, adjusts in two. He repositions but he is not invisible. For thirty seconds, Breezy is visible and catchable and he is not happy about it."},
+    {t:"parallel",tx:"Jay vs Alex, in this arena, are emotion vs thought. Jay fires because he feels it. Alex measures because he must. In the 2D space, feeling is faster. Jay covers Alex's left without being asked. Alex calls angles in a low voice. Terraria Mode favors instinct. This is Jay's space right now."},
+    {t:"spk-jeon",tx:"Jeon reaches Noah in the 2D space and pauses. 'The laughter thing is genuinely impressive and I mean that as a real compliment not a joke.' Noah laughs. Jeon heals him 12 HP. Noah looks at Jeon with something that is not quite surprise but is adjacent to it. 'bro,' Noah says. Just bro. Jeon nods like that is everything.",spk:"jeon"},
+    {t:"critical",tx:"Terraria Mode duration: 38 seconds. Ash 2D damage bonus: +100%. Jay+Ash vs Enric: Enric -28. Ash vs Ado: Ado -22. Breezy Flow CORE break: -15 defensive capacity. Terraria Mode ends: arena returns 3D.",dmg:[{l:"Enric -28 (Terraria+Star)",c:"dc-red"},{l:"Ado -22 (Ash 2D)",c:"dc-blue"},{l:"Breezy: Flow broken 30s",c:"dc-pink"},{l:"Noah healed +12 (Jeon)",c:"dc-orange"}]},
+    {t:"arena-feed",tx:"[ARENA FEED: Terraria Mode classified as a dimension-class technique. Ash's Clarity CORE reached 88 during activation. Note: this character understood the fight better than anyone else in the arena at this exact moment. Note also: he did not share what he understood.]"},
+  ],
+  hp:{jacob:97,jayash:60,noah:70,enric:58,ado:56,alex:92,consume:35,breezy:80,jeon:100},
+  core:{jacob:88,jayash:68,noah:78,enric:82,ado:58,alex:96,consume:58,breezy:50,jeon:95},
+  dead:[],
+  st:{jacob:"ACTIVE",jayash:"ACTIVE · SYNC BUILDING",noah:"ACTIVE",enric:"ACTIVE · CRYING",ado:"took 22 from Ash",alex:"EXISTENT · JAY ACTIVE",consume:"ACTIVE · WATCHING",breezy:"FLOW RECOVERING",jeon:"ACTIVE · HEALING"}
+},
+
+{
+  num:"04",title:"RENNE DESCENDS · MEDIATOK REVIEW",sub:"Jacob Reaches For The Trails. Enric Judges Everyone's Writing. The Moon Comes Out.",
+  entries:[
+    {t:"flavor",tx:"Jacob is at 97 HP but the number is not the problem. The problem is that six people in this arena are fighting at a scale that the burger frequency was not designed to match alone. He reaches for the Trails anyway."},
+    {t:"spk-enric",tx:"Enric pulls out the Mediatok Review mid-battle. He has been analyzing everyone's attack vocabulary since Phase 1. He announces the scores with the conviction of someone reading scripture:\n'Jacob: 3/10. The burger is a single word repeated at volume. The debuff is substantial. I am sorry. I am not sorry.'\n'Ado: 4/10. The brainrot is creative but structurally incoherent. Moderate debuff applies.'\n'Noah: 2/10. Laughter is not a sentence. It is not even a clause. Maximum debuff attempted.'\nHe fires the Mediatok Review aura. The debuffs land.",spk:"enric"},
+    {t:"spk-noah",tx:"Noah's Laughter CORE converts the Mediatok debuff into a laugh shockwave and fires it back at Enric for 11. He is laughing while this happens. The 2/10 is now a weapon. 'bro gave me a 2/10,' Noah says, between laughs, 'and I turned it into damage. I am going to do this every time.'",spk:"noah"},
+    {t:"spk-jacob",tx:"Jacob's 3/10 debuff lands. His Burger CORE drops to 72. He powers through it. The Power of Kids does not care about Mediatok Review scores. 'burger.' He posts it again. The debuff means each burger hits for 15% less. He posts it twelve more times. The math still works out.",spk:"jacob"},
+    {t:"normal",tx:"The power responds the way it always does: slowly, reluctantly, with the specific resentment of something vast called upon by someone too small to hold all of it. The accumulated lore of Zemuria presses against Jacob's palms. He cannot use it fully. He has never been able to. But he uses enough."},
+    {t:"sad",tx:"Renne is reading something when the call comes. She sets it aside carefully. The Trails connection opens fully enough for her to step through. The school materializes behind her. She looks at Jacob. She looks at what he is fighting. She takes it all in with the calm of someone who has seen worse. She hits a pose. Then she dashes forward. She jumps. The moon comes with her, not because the arena has a moon but because she needs one and the Trails provides what its characters need. The scythe comes down in a line that is both geometrically perfect and beautiful in a way that geometry alone cannot produce."},
+    {t:"critical",tx:"Renne's scythe slash: Jay+Ash -35. Mediatok debuff: Jacob -15% output, Ado -12% output. Noah converts debuff: Enric -11. Trails cost: Jacob -6. Jacob CORE drops to 72.",dmg:[{l:"Jay+Ash -35 (Renne)",c:"dc-gold"},{l:"Jacob: Trails cost -6",c:"dc-gold"},{l:"Enric -11 (Noah redirect)",c:"dc-green"},{l:"Jacob CORE: 72",c:"dc-gold"}]},
+    {t:"spk-jeon",tx:"Jeon immediately at Jacob's side. 'That was incredible, that was honestly one of the most remarkable things I have seen, and I mean every word of that.' Jacob heals 10 HP. The shaking stops. Jacob looks at Jeon and something passes between them that does not need a name because they have had five years to build the language for it.",spk:"jeon"},
+    {t:"spk-ado",tx:"'if I say RENNE does she come back?? RENNE!! RENNE RENNE RENNE!!' Nothing happened. 'ok so it only works if the ability is stated as an attack. noted. moving on. this is fine. I am completely fine. I have the rizz. Echo Copy count: 2 of 5.'",spk:"ado"},
+    {t:"consume-entry",tx:"Consume watched Jacob's Trails connection open. He watched the cost. He watched Jeon heal it. He sends his third message: 'interesting.' That is his third of 46 messages today."},
+    {t:"alex-stat",spk:"alex",tx:"Alex says, out loud, to no one: 'Let's LARP.'\n\nHe has been watching Jacob's Rennede summon for two phases. He imitates it now - the pose, the jump, the diagonal descent - with the structural accuracy of someone who was paying very close attention and the execution accuracy of someone who has never held a scythe. The LARP Rennede has the right silhouette. The moon is about 40% the right size. The scythe is definitely a broom. It deals 14 damage to Noah which is still something.\n\n[HALF LIGHT: that worked. Filing this under 'do not say out loud that it worked.']"},
+    {t:"arena-feed",tx:"[ARENA FEED: Mediatok Review damage output: 11 to Enric via Noah redirect. Unintended consequence logged. Note: Jacob's Burger CORE is at 72 under debuff conditions. Projected output with CORE at 88: significantly higher. We are watching this.]\n[WARNING: Noah converted a 2/10 writing score into offensive damage. This is not in the system parameters. Nothing about Noah is in the system parameters.]"},
+  ],
+  hp:{jacob:101,jayash:25,noah:70,enric:47,ado:56,alex:92,consume:35,breezy:80,jeon:100},
+  core:{jacob:72,jayash:72,noah:82,enric:84,ado:62,alex:94,consume:58,breezy:62,jeon:95},
+  dead:[],
+  st:{jacob:"ACTIVE · TRAILS COST",jayash:"ACTIVE · HURT",noah:"ACTIVE · 2/10 WAS A BUFF",enric:"ACTIVE · REVIEWING EVERYONE",ado:"RENNE RENNE RENNE",alex:"EXISTENT",consume:"interesting.",breezy:"ACTIVE",jeon:"ACTIVE · BY JACOB'S SIDE"}
+},
+
+{
+  num:"05",title:"THE WEAKNESS",sub:"Jeon And Jacob Fight Together. The Extra Damage Begins. Neither Of Them Understands It Yet.",
+  entries:[
+    {t:"flavor",tx:"There is a kind of tragedy that does not announce itself. It arrives disguised as a normal day. It is only afterward, looking back, that the shape of it becomes clear."},
+    {t:"tragic",tx:"Jeon joins Jacob's side formally. He is not trying to fight anyone. He is trying to help Jacob. He stands at Jacob's left and heals him every time damage lands and calls encouragements that are specific and true, the kind that reach something in the person receiving them because they come from someone who actually knows them. Jacob is fighting better with Jeon here. The burger frequency is steadier. The Power of Kids is warmer. Everything is better."},
+    {t:"tragic",tx:"The extra damage begins during a normal exchange. Jacob takes a hit from Noah's laugh shockwave. Jeon moves to counter it. His palm strike, which is not particularly powerful on its own, lands on Jacob by accident during the repositioning. It deals 18 damage. Not 8. Not 10. 18. Jacob winces. Jeon looks at his own hand. Neither of them says anything."},
+    {t:"tragic",tx:"It happens again when Jeon fires his complement blast at an incoming spike, trying to protect Jacob. The blast redirects correctly. But the edge of it clips Jacob's shoulder. 14 damage. Jacob's HP is not in crisis yet but Jeon is doing arithmetic in his head that he does not want to be doing."},
+    {t:"spk-jeon",tx:"Jeon pulls back slightly. He starts healing from a greater distance. He stops positioning between Jacob and incoming attacks because each time he does, the proximity makes the numbers wrong. He does not know why. He does not want to know why. He keeps healing. 'Your burger frequency is the most unique attack in this arena,' he tells Jacob, and that is completely true, and Jacob heals 10 HP.",spk:"jeon"},
+    {t:"normal",tx:"Jay and Ash are fighting on low HP and winning through sheer willpower. The Something Just Like This OST is almost there. The sync is at 98%. Jay has taken two hits that should have put him down and neither of them did. Netanyahu Luck is converting grief-adjacent probability into survival with the consistency of a man who refuses on principle to let things end before they should."},
+    {t:"alex-stat",tx:"[EXISTENT ALEX]\n[LOGIC: Piece it together. The orange one is hurting the person he loves most. The proximity damage is the weakness. Jacob cannot separate from Jeon without losing the heals. He is caught between the two. This is the structure. This is what the fight was building toward. I could say something. But say what?]\n[HALF LIGHT: Don't watch this and say nothing.\n[VOLITION: You are choosing not to act. Own that choice.]\nAlex watches Jeon's expression. He says nothing. He has learned when things are beyond the range of anything he can calculate."},
+    {t:"breezy-entry",tx:"Breezy activates Time Stop. The arena freezes for four seconds. He repositions Mikasa - his fourth deployment of the phase - into an optimal angle. He has been running the Flow CORE back up since the Terraria Mode broke it. It is at 72 now. When time resumes she is already swinging. Noah takes 22 damage mid-laugh. Breezy resets. He has one more Time Stop available. He will use it when the moment is right."},
+    {t:"critical",tx:"Jeon accidentally deals 32 extra damage to Jacob across phase via proximity effect. Noah shockwave: Jacob -15. Breezy Mikasa+Time Stop: Noah -22. Jeon heals: +35 distributed. Ado Echo Copy count: 4 of 5.",dmg:[{l:"Jacob -32 (Jeon proximity)",c:"dc-orange"},{l:"Jacob -15 (Noah)",c:"dc-red"},{l:"Noah -22 (Mikasa+Time Stop)",c:"dc-pink"},{l:"Jeon heals: +35 total",c:"dc-orange"},{l:"Ado Echo Copy: 4/5",c:"dc-purple"}]},
+  ],
+  hp:{jacob:54,jayash:25,noah:48,enric:47,ado:56,alex:92,consume:35,breezy:80,jeon:100},
+  core:{jacob:75,jayash:75,noah:84,enric:85,ado:65,alex:92,consume:60,breezy:72,jeon:96},
+  dead:[],
+  st:{jacob:"ACTIVE · HP DECLINING",jayash:"ACTIVE · WILLPOWER",noah:"ACTIVE",enric:"ACTIVE · FIGHTING",ado:"Echo Copy 4/5",alex:"EXISTENT · WATCHING",consume:"ACTIVE · WATCHING",breezy:"ACTIVE · COOLDOWNS RESET",jeon:"ACTIVE · PULLING BACK"}
+},
+
+{
+  num:"06",title:"JACOB'S REQUIEM",sub:"The Nadia Festival. The Last Burger. Jacob Falls First.",
+  entries:[
+    {t:"flavor",tx:"Jacob is at 54 HP. He has posted the burger forty-three times. He has summoned Renne and paid the cost and healed through Jeon and taken every hit and kept going. He is still going. He will keep going until he cannot. That is Jacob. That has always been Jacob."},
+    {t:"arena-feed",tx:"[ARENA ANNOUNCER: 'JACOB IS AT 54 HP! THIS MAN HAS POSTED THE BURGER FORTY-THREE TIMES! HE IS STILL STANDING! THIS IS EITHER INSPIRATIONAL OR TERRIFYING! SPOILER: IT IS BOTH!']"},
+    {t:"sad",tx:"Jeon sees the numbers. The extra damage from his proximity is Jacob's biggest threat right now, bigger than Noah's laugh, bigger than the Fata Blast, bigger than anything the arena has produced. He is Jacob's weakness. He has been Jacob's weakness this whole time. He says, quietly, to himself: I know what I have to do. He looks at Jacob. Jacob does not know yet."},
+    {t:"tragic",tx:"Jeon steps in front of the next incoming blast. He takes 28 damage that was not aimed at him. He stands back up. 'You are one of the best people I know and I have known you for five years and that has not changed once.' Jacob heals 12 HP. Jeon stays between Jacob and the most dangerous angles even though the proximity damage is climbing. He cannot help himself. He was never going to be able to help himself."},
+    {t:"sad",tx:"Jacob sees it. He watches Jeon take the hit. He watches the proximity damage tick against him from Jeon's own healing. He understands what is happening. He takes a step back from Jeon. Jeon takes a step toward him out of instinct. Jacob says: 'stay back.' Very quiet."},
+    {t:"spk-alex",tx:"Alex watches Jacob and Jeon's final exchange. He rolls three dice. 14. 'This is the moment,' he says quietly. 'The proximity damage. The heals. They're destroying each other with love.' He pockets the dice. 'I've seen this pattern before. In stories. It never ends well for the people who love each other.'",spk:"alex"},
+    {t:"spk-jacob",tx:"He reaches into the Trails one final time. Not for Renne. For someone else. Nadia answers a different kind of call. She sets her drink aside as lantern lights flicker to life around her. A glowing festival scene forms. She poses. Then dashes forward. She leaps, the moon lighting her silhouette, sparks rising like fireworks. Then she drops diagonally.",spk:"jacob"},
+    {t:"critical",tx:"Nadia Festival burst: Ado -40, Noah -30, Enric -22. The fireworks. Three seconds of color. Then silence. Trails cost hits immediately: Jacob -20. Jeon closes the distance. Complement heal: Jacob +14. Proximity damage fires: -24. Net: Jacob -10.",dmg:[{l:"Ado -40",c:"dc-gold"},{l:"Noah -30",c:"dc-gold"},{l:"Enric -22",c:"dc-gold"},{l:"Trails cost: -20",c:"dc-gold"},{l:"Jeon heal+prox: net -10",c:"dc-orange"}]},
+    {t:"spk-jacob",tx:"Jacob posts the burger one final time. Not as a power move. As a statement.\n\n'burger burger burger burger.'\n\nThe sound goes out across the arena with the same conviction it always had. It is more him than the Trails ever was. The Trails is borrowed power. The burger is his.",spk:"jacob"},
+    {t:"elim-sad",tx:"JACOB · ELIMINATED · THE BURGER WAS HIS",sub:"He touched the Trails. He summoned two people from Zemuria. He posted the burger forty-five times. He took the proximity damage from someone who loved him and kept going anyway. He fell with the phone in his hand. The last post is still up. His Burger CORE was at 80 when he fell. He never let it go."},
+    {t:"reaction",tx:"Jeon looks at his hands for a long time. The complement heals are still firing automatically, because that is what he does. He has been like this for as long as anyone has known him. And now the person he helped most is gone and the helping contributed to it and there is no way to put that down."},
+    {t:"spk-ado",tx:"Ado goes quiet for five seconds. For Ado, five seconds of quiet is the longest silence he has produced since he learned to talk. 'Jacob...' he starts. He doesn't finish. He goes back to moving. He goes back to the Geometry Dash patterns. But the brainrot output is at 80% for the rest of this phase. Not 100. He cannot get back to 100 right now.",spk:"ado"},
+    {t:"consume-entry",tx:"Consume sends his fourth message: 'burger.' That's all. One word. He was watching. He was always watching."},
+    {t:"arena-feed",tx:"[ARENA FEED: Jacob's Burger CORE flatlined at elimination. 45 posts. Terminal. His passive 'Ignored = Stronger' was at maximum effectiveness in phases 3-6. He was not ignored. He was the most threatening thing in this arena for three consecutive phases and he fell to the one person who was trying to help him. This is noted. This is filed. This hurts to report.]"},
+  ],
+  hp:{jacob:0,jayash:25,noah:18,enric:25,ado:16,alex:92,consume:35,breezy:80,jeon:100},
+  core:{jacob:0,jayash:78,noah:85,enric:86,ado:60,alex:90,consume:62,breezy:75,jeon:96},
+  dead:["jacob"],
+  st:{jacob:"ELIMINATED",jayash:"ACTIVE · WILLPOWER",noah:"ACTIVE",enric:"ACTIVE · FIGHTING",ado:"quiet for 5 seconds",alex:"EXISTENT",consume:"burger.",breezy:"ACTIVE",jeon:"ACTIVE · GRIEF SETTING IN"}
+},
+
+{
+  num:"07",title:"JEON'S LAST STAND",sub:"He Knew Jacob For Five Years. He Did Not Want To Be Here. He Chose To Finish It Anyway.",
+  entries:[
+    {t:"flavor",tx:"Jeon is standing over where Jacob fell. He is not moving. The arena is still going around him and he is not moving. Everyone else is still fighting. He is standing there. The whole arena feels colder. Everyone notices. Nobody says it."},
+    {t:"arena-feed",tx:"[ARENA ANNOUNCER: 'THE ARENA TEMPERATURE HAS DROPPED FOUR DEGREES. WE DO NOT KNOW WHY. WE HAVE RUN EVERY DIAGNOSTIC. THE ONLY EXPLANATION IS: JACOB IS GONE. THIS IS NOT A MECHANICAL OBSERVATION. THIS IS JUST TRUE.']"},
+    {t:"spk-alex",tx:"Alex watches Jeon stand over Jacob's body. He rolls. Natural 20. 'The Spirit Unleashed is about to happen,' he says. 'He's been saving it. Not for damage. For exit.' He looks at Jay. 'Watch this. Remember it. This is what it looks like when someone means every word they ever said.'",spk:"alex"},
+    {t:"tragic",tx:"Jay sees it from across the arena. He does not know Jeon as well as Jacob did but he knows him the way you know someone who has always been kind to you without needing anything back. Something in Jay, already holding grief, recognizes what is happening to Jeon right now. He does not stop fighting. He watches."},
+    {t:"spk-jeon",tx:"Jeon looks at his hands for a long time. The complement heals are still firing automatically. He has been like this for as long as anyone has known him. He has never started a fight. He has only ever tried to help. And now the person he helped most is gone and there is no way to put that down.\n\nHe looks up. The arena is still going. He cannot stop that. But he has one move he has never used.\n\nHe reaches into his coat. He produces the Evoker. His hand is steady. He is going to make sure his exit counts.",spk:"jeon"},
+    {t:"arena-feed",tx:"[ARENA ANNOUNCER: 'JEON HAS PRODUCED... SOMETHING. WE HAVE NO CLASSIFICATION FOR THIS TECHNIQUE. IT IS NOT DAMAGE OUTPUT. IT IS NOT DEFENSE. IT IS... IT IS SOMETHING ELSE ENTIRELY.']"},
+    {t:"sacrifice",tx:"'May Day, may day, we are failing,' the Esprit de Corps fires unbidden, 'it's all going dark.' He does not listen to it. He closes his eyes. He pulls the trigger."},
+    {t:"sacrifice",tx:"The Persona manifests. Spirit Unleashed, amplified, goes out in all directions with the force of five years of friendship compressed into a single technique, a single moment, a single choice. It was always going to be this."},
+    {t:"critical",tx:"Spirit Unleashed Amplified: ALL except Jay -60. Jay consciously excluded at cost of reduced total output. Jeon HP → 0 from recoil.",dmg:[{l:"ALL EXCEPT JAY: -60",c:"dc-orange"},{l:"Jeon: recoil -all",c:"dc-orange"},{l:"JAY: SPARED",c:"dc-blue"}]},
+    {t:"elim-tragic",tx:"JEON · ELIMINATED · HE STAYED UNTIL THE END",sub:"He never started a fight. He finished one. He used the last thing he had to protect the people still standing because that was who he was and it was always going to be who he was. The complement heals run for three seconds after he falls - one final loop, automatic, unconditional - before they stop."},
+    {t:"reaction",tx:"Jay turns toward where Jeon fell. His expression changes. He does not stop moving. He keeps fighting. But something in him files this away in the same place he filed every hit he ever took and refused to go down from. He turns back to the field. His RAGE CORE spikes."},
+    {t:"reaction",tx:"Alex immediately notices Jay's breathing change. Not the grief itself - the specific quality of Jay's silence after. He has been monitoring Jay since Phase 1. He knows every version of Jay's quiet. This is the version he has never heard before. He files it. He does not comment."},
+    {t:"spk-noah",tx:"Noah's laugh slows for three seconds. Three seconds in fourteen phases of constant laughter. He looks at where Jeon fell. Then he laughs again. But it costs something this time. Something small. Something he will not get back.",spk:"noah"},
+    {t:"arena-feed",tx:"[WARNING: Spirit CORE network severed. All connected fighters experiencing resonance loss. Arena temperature has dropped 4 degrees. This is not a mechanical system. We do not know how to explain the temperature drop. We are logging it and moving on.]"},
+  ],
+  hp:{jacob:0,jayash:25,noah:0,enric:0,ado:0,alex:32,consume:0,breezy:20,jeon:0},
+  hpActual:{jacob:0,jayash:25,noah:18,enric:25,ado:16,alex:32,consume:35,breezy:20,jeon:0},
+  core:{jacob:0,jayash:82,noah:86,enric:86,ado:58,alex:88,consume:64,breezy:76,jeon:0},
+  dead:["jacob","jeon"],
+  st:{jacob:"ELIMINATED",jayash:"ACTIVE · JAY SPARED",noah:"LAUGHTER SLOWED ONCE",enric:"CRITICAL · STILL MOVING",ado:"CRITICAL",alex:"EXISTENT · LOW",consume:"CRITICAL",breezy:"CRITICAL",jeon:"ELIMINATED · HEALS STOPPED"}
+},
+
+{
+  num:"08",title:"KILLED IN ACTION",sub:"Enric Fires At Jay. Ash Sees It. Ash Moves. That Is The Whole Story.",
+  entries:[
+    {t:"flavor",tx:"Seven phases in. The arena is exhausted. The combatants are not because they do not know how to be. The Something Just Like This OST activates. Finally. Because Jay and Ash have reached the threshold of alignment that the universe acknowledges with music. The song begins."},
+    {t:"normal",tx:"Jay and Ash in Phase 8 are not the Jay and Ash of Phase 1. They have taken damage. They have watched Jacob fall and Jeon fall. They are still here, still together, still holding their books. The Israeli Aura at full power coming out of two people who have nothing left to lose is a different thing from the Israeli Aura at full power coming out of two people who still have something to protect. Both are formidable. This one is incandescent."},
+    {t:"spk-ash",tx:"Ash's Clarity CORE hits 100. The archive opens to its maximum depth. He can see everything - every possible outcome of this phase, every branch, every route. He has been writing 'there's still one route' in the margins since Phase 1. He now knows which route it is.\n\nHe does not tell Jay.\n\nHe does not have time to tell Jay.",spk:"ash"},
+    {t:"sad",tx:"Enric sees it coming. He has been fighting since before anyone else arrived. He is at critical HP from Jeon's Spirit Unleashed. He is still moving, still crying, still firing the Fata Linear Story Blast every time it charges. He fires at Jay - full power, aimed at the center of Jay's chest, the grief-charged aura the largest target in the arena right now."},
+    {t:"sacrifice",tx:"Jay is mid-attack. He is turned away. He does not see it."},
+    {t:"sacrifice",tx:"Ash sees it.\n\nOf course he does."},
+    {t:"sacrifice",tx:"He does not choose dramatically. He does not make a speech. He moves. He grabs Jay by the shoulder and pushes him forward, out of the blast path, and takes the full force from behind as he does it.\n\nThe blast hits him in the back.\n\nHe stumbles into the arena wall.\n\nSolo Leveling drops."},
+    {t:"sad",tx:"He slides down. The wall holds him. He is looking at Jay. Jay is looking at where the blast came from. Jay is processing the timeline. The blast mark on Ash's back is very clear. The angle is very clear. Ash did not step into something. Ash got hit pushing Jay out of the way."},
+    {t:"sacrifice",tx:"Ash looks at Jay.\n\nHe says: 'keep moving.'\n\nThat is all. That is the whole thing. The running motif, the two words he has been saying in different forms since Phase 1. Keep moving. He chose them deliberately. He always chose things deliberately. His voice is steady.\n\nSolo Leveling floats from where it fell. It moves to Jay's hands."},
+    {t:"elim-sad",tx:"ASH · KILLED IN ACTION · NOT BY CHOICE - BY POSITION",sub:"He didn't sacrifice himself. He was in the right place at the right moment, doing the thing he was always going to do, which was keep Jay alive. The archive does not close when the reader falls. The Israeli Aura does not fade. It changes color. From gold to something that does not have a name in any language that is not made entirely of the specific grief of one person still standing."},
+    {t:"reaction",tx:"Jay.\n\nJay does not say anything.\n\nFor the rest of this phase, Jay does not say anything.\n\nHe holds Solo Leveling. He looks at his hands. He looks at the book. He has been watching Ash hold it since they were children and now it is in his hands and the weight of it is not the weight of the book."},
+    {t:"reaction",tx:"Alex is forty meters away. He watches Jay's face. He watches Jay's hands. He processes the angle of the blast. He processes the blast mark. He understands exactly what happened and the understanding lands with a weight that Visual Calculus does not have a category for. He files it. He files it in the place he files things he cannot do anything about. That place is very full right now."},
+    {t:"spk-noah",tx:"Noah laughs. But it is different. It is shorter. It is the laugh of someone who does not know what else to do with what they just saw, and laughing is all he has, and he knows that, and it still hurts to reach for it.",spk:"noah"},
+    {t:"spk-enric",tx:"Enric's tears change character. They were the tears of someone fighting for something he loves. They are now the tears of someone who has just done something he will carry. He does not slow down. He cannot slow down. He has been fighting for nine phases. But the tears are different now.",spk:"enric"},
+    {t:"arena-feed",tx:"[ARENA FEED: CLARITY CORE TRANSFER DETECTED. ASH'S ARCHIVE REMAINS ACTIVE. READING LOG DOES NOT CLOSE WHEN THE READER FALLS.]\n[NOTE: Jay now holds Solo Leveling. S-Rank protagonist energy transferring. The story of someone who wakes up and becomes something greater than they were supposed to be does not end with the person who was reading it.]\n[NOTE: Jay has not spoken since Ash fell. This is logged as significant.]"},
+    {t:"critical",tx:"Enric Fata Blast: Jay+Ash -25 (Ash absorbs all via interception). Solo Leveling: transferred to Jay. Jay inherits S-Rank passive. Israeli Aura: color shift, grief-mode active.",dmg:[{l:"Ash: fatal hit",c:"dc-red"},{l:"Jay: 0 (Ash absorbed)",c:"dc-blue"},{l:"Solo Leveling: transferred",c:"dc-blue"},{l:"Jay RAGE CORE: 95",c:"dc-blue"}]},
+  ],
+  hp:{jacob:0,jayash:0,noah:18,enric:25,ado:16,alex:32,consume:35,breezy:20,jeon:0},
+  hpActual:{jacob:0,jayash:22,noah:18,enric:25,ado:16,alex:32,consume:35,breezy:20,jeon:0},
+  core:{jacob:0,jayash:95,noah:84,enric:85,ado:60,alex:85,consume:66,breezy:76,jeon:0},
+  dead:["jacob","jeon","ash"],
+  st:{jacob:"ELIMINATED",jayash:"JAY · SOLO · GRIEF · SILENT",noah:"CRITICAL",enric:"CRITICAL · TEARS CHANGED",ado:"CRITICAL",alex:"EXISTENT · WATCHING",consume:"ACTIVE · SILENT",breezy:"CRITICAL",jeon:"ELIMINATED"}
+},
+
+{
+  num:"09",title:"JAY FALLS",sub:"He Misses Three Times. He Panics. He Falls To One Knee. The OST Stops Playing.",
+  entries:[
+    {t:"flavor",tx:"Jay has Solo Leveling. He has the grief-charged aura. He has the full inheritance of the Israeli Aura and everything Ash ever gave him. He is not using it right. The grief is overwhelming the rage. These are not the same thing. He is finding this out."},
+    {t:"sad",tx:"He fires the Star of David Blast at Enric. It goes wide. The grief is in the aim."},
+    {t:"sad",tx:"He fires again. Wide again. Something in the targeting is wrong. The rage is too high and it is not converting into precision. The CORE meter is at 95 and the needle is buried and it is not coming out as power. It is coming out as noise."},
+    {t:"sad",tx:"He fires a third time. Wide again. Enric fires back. The counter lands. Jay takes 18 damage. He stumbles."},
+    {t:"reaction",tx:"Noah, from across the arena, watches Jay miss. He does not laugh. This is the second time today the laugh has failed to arrive. He watches Jay. He laughs at something else - Ado tripping over his own mafia summon - but the volume is lower than it has been all day."},
+    {t:"reaction",tx:"Alex watches Jay's hands. He watches the angle of each miss. He recognizes the pattern. He has been watching Jay fight since they were children. Jay does not miss. When Jay misses it is not skill failure. It is something else. He knows what it is. He cannot fix it from here."},
+    {t:"arena-feed",tx:"[ARENA FEED: Jay's targeting accuracy this phase: 0%. RAGE CORE at 95. Converting zero percent of CORE to effective output. Prognosis: this is not a fighter running out of power. This is a fighter running out of reason to use it. These are not the same problem. We do not have a protocol for this.]"},
+    {t:"sad",tx:"Jay falls to one knee. His HP is at 8. He is looking at his hands. Solo Leveling is in his right hand and he is looking at it and the S-Rank protagonist energy is there and it is warm and it is Ash's and he cannot make himself move."},
+    {t:"spk-jay",tx:"The Something Just Like This OST starts. It gets through three notes. Then it stops.\n\nThe arena is very quiet.",spk:"jay"},
+    {t:"consume-entry",tx:"Consume sends his fifth message. It says: 'get up.' Two words. His fifth of 46 ever. He has never told anyone to get up before. He does not explain why he said it. He goes back to standing still."},
+    {t:"critical",tx:"Jay: three missed shots. Enric counter: Jay -18. Jay HP: 8. RAGE CORE: 95. Effective output: 0%. One knee. Something Just Like This: aborted at note 3.",dmg:[{l:"Jay: 3 missed shots",c:"dc-white"},{l:"Jay -18 (Enric counter)",c:"dc-red"},{l:"Jay HP: 8",c:"dc-blue"},{l:"OST: aborted",c:"dc-white"}]},
+  ],
+  hp:{jacob:0,jayash:0,noah:18,enric:25,ado:16,alex:32,consume:35,breezy:20,jeon:0},
+  hpActual:{jacob:0,jayash:8,noah:18,enric:12,ado:16,alex:32,consume:35,breezy:20,jeon:0},
+  core:{jacob:0,jayash:95,noah:83,enric:84,ado:60,alex:82,consume:68,breezy:76,jeon:0},
+  dead:["jacob","jeon","ash"],
+  st:{jacob:"ELIMINATED",jayash:"JAY · 8 HP · ONE KNEE",noah:"CRITICAL",enric:"CRITICAL",ado:"CRITICAL",alex:"EXISTENT · WATCHING",consume:"get up.",breezy:"CRITICAL",jeon:"ELIMINATED"}
+},
+
+{
+  num:"10",title:"SPIRAL POWER",sub:"Under 10 HP. Something Activates. The Speech. The Arena Stops Moving.",
+  entries:[
+    {t:"flavor",tx:"Eight HP. One knee. The song aborted at the third note. The rage bar buried. Nothing converting.\n\nThis is the moment before the moment."},
+    {t:"sad",tx:"Jay looks at Solo Leveling. The cover. The worn edges. He has been watching Ash hold this book since they were children. He knows every page without having read it. He knows the shape of Ash reading it. He knows the sound Ash made when a chapter landed right.\n\nHe knows what the book is about.\n\nA man who stands up."},
+    {t:"sad",tx:"He does not stand up. Not yet. He is at 8 HP on one knee and the RAGE CORE is at 95 and nothing is converting. The Something Just Like This OST stopped at the third note. The arena is quiet.\n\nAnd then somewhere between this moment and everything before it, the space shifts. The Clarity archive, inherited from Ash, opens to the last bookmarked page.\n\nAsh is there.\n\nNot a ghost. Not a memory. Ash. Looking at him exactly the way Ash always looked at him."},
+    {t:"spk-ash",spk:"ash",tx:"'You are doing the thing where you stop.\n\nI know because I always recognized it in you.\n\nThe path is there. You can see it. You have been able to see it since Phase 1. The problem is you think getting here alone means finishing it alone.\n\nYou are not alone.\n\nI am on your back. I am in the book. I am in every hit you took and refused to go down from. Jacob is in every burger post until his hands stopped. Jeon is in the three seconds his heals kept running after he fell.\n\nMy bro. Keep moving.\n\nThat is all. That is the whole thing.'"},
+    {t:"spiral",tx:"Jay stands up.\n\nSlowly.\n\nThe way you stand up when you have decided to and have not figured out anything else yet.\n\n'My bro is gone.\n\nHe is gone.\n\nBut he is right there on my back. And here, in my heart. He lives on as a part of me.\n\nI am looking at this arena and I am counting what I have left. Eight HP. Two books. The grief. The rage. All of it. Jacob posted the burger until his hands stopped. Jeon walked into a fight he never wanted and spent every second trying to keep someone alive. Ash saw the blast coming and moved toward me instead of away.\n\nThe tomorrow I am trying to grab is not the tomorrow anyone set out for me. It is the tomorrow I choose. Out of every possible one.\n\nWe evolve beyond the person we were a minute before. Little by little we advance a bit further with each turn. That is how a drill works.\n\nMark my words.\n\nThis drill will open a hole in the universe. And that hole will be a path for those behind us. The dreams of those who have fallen. The hopes of those who will follow. Those two sets of dreams weave together into a double helix drilling a path towards tomorrow.\n\nI still have everything they gave me.\n\nI am not done.\n\nMy drill is the drill that creates the heavens.\n\nGet up, Jay.'"},
+    {t:"ultimate",tx:"SPIRAL POWER ACTIVATED · JAY\nRAGE CORE RESET TO ZERO.\nRAGE CORE SPIKES TO 100.\nHP: 8 → 40 (grief converts to vitality).\nDamage multiplier: ACTIVE.\nSomething Just Like This: plays in full.\nFor the first time all battle. From the first note to the last.\nThe arena stops moving for three seconds.\nEvery fighter still standing hears it."},
+    {t:"reaction",tx:"Enric stops crying.\n\nFor one second. Exactly one second. He has been crying since before anyone else arrived. For one second, at the speech, at the line about not stopping, he stops.\n\nThen he starts again.\n\nBut that second was real. It happened. It is filed."},
+    {t:"spk-noah",tx:"Noah laughs. Full volume. The first full-volume laugh since Jeon fell. It is not mocking. It is the laugh of someone who finds something genuinely moving and does not know what else to do with that feeling, and laughing is all he has, and this time the laughter is a tribute.",spk:"noah"},
+    {t:"consume-entry",tx:"Consume does not send a message. He watches. His sixth slot is loaded. He saves it."},
+    {t:"arena-feed",tx:"[ARENA FEED: SPIRAL POWER DETECTED. This is not in the projections. RAGE CORE full reset followed by instant maximum spike is not a documented ability sequence. Jay's HP recovery of 32 points from a grief conversion mechanism has no precedent in this system. We are watching. We do not have words for what we are watching.]\n[NOTE: Enric stopped crying for one second. This is the first logged interruption. Duration: 1.0 seconds. We consider this significant.]"},
+    {t:"rage-entry",tx:"Jay raises the Star of David Blast. It charges with grief and with love and with everything eight phases of this fight has cost him, and with the full weight of everyone who got him to this point. He fires at Enric. He fires at Ado. He fires at everything still standing. He does not miss. He has remembered how to aim."},
+    {t:"critical",tx:"Spiral Power output: Enric -30, Ado -22, Noah -14. Jay HP: 40. RAGE CORE: 100. Something Just Like This: active. Arena frozen: 3 seconds.",dmg:[{l:"Enric -30 (grief blast)",c:"dc-blue"},{l:"Ado -22",c:"dc-blue"},{l:"Noah -14",c:"dc-blue"},{l:"Jay HP: 40",c:"dc-blue"},{l:"RAGE CORE: 100",c:"dc-blue"}]},
+  ],
+  hp:{jacob:0,jayash:0,noah:0,enric:0,ado:0,alex:32,consume:35,breezy:20,jeon:0},
+  hpActual:{jacob:0,jayash:40,noah:4,enric:0,ado:0,alex:32,consume:35,breezy:20,jeon:0},
+  core:{jacob:0,jayash:100,noah:85,enric:84,ado:60,alex:80,consume:70,breezy:78,jeon:0},
+  dead:["jacob","jeon","ash"],
+  st:{jacob:"ELIMINATED",jayash:"JAY · SPIRAL POWER · ACTIVE",noah:"CRITICAL",enric:"CRITICAL · STOPPED CRYING ONCE",ado:"CRITICAL",alex:"EXISTENT · WATCHING",consume:"ACTIVE · WATCHING",breezy:"CRITICAL",jeon:"ELIMINATED"}
+},
+
+{
+  num:"11",title:"THE LURKER WAKES",sub:"Consume Eats A Domain Expansion. The Arena Goes Silent. Oh Shit.",
+  entries:[
+    {t:"flavor",tx:"Consume has been watching for ten phases. He has not said more than five words total. His Hunger CORE is at 70 from every hit he has absorbed across this fight. Everyone who targeted him did so because he looked easy. He is not running out of HP. He is running out of patience."},
+    {t:"arena-feed",tx:"[ARENA ANNOUNCER: 'HOLD ON! SOMETHING IS HAPPENING IN THE CORNER! CONSUME IS... STANDING DIFFERENTLY? THIS IS THE FIRST TIME IN TEN PHASES HE HAS CHANGED HIS POSTURE! WE ARE CONCERNED AND EXCITED!']"},
+    {t:"spk-noah",tx:"Noah activates the Cacophony Domain: Eternal Laugh. Everything becomes sound. The arena fills with laughter at a frequency that is more than laughter - it is the structural property of someone who has been doing this for fourteen years converted into a spatial effect. Every surface vibrates. Every attack is dampened. The laughter is everywhere. It travels toward the far corner where Consume has been standing.\n\nConsume watches it come.",spk:"noah"},
+    {t:"arena-feed",tx:"[ARENA ANNOUNCER: 'NOAH HAS DEPLOYED HIS CACOPHONY DOMAIN! THE ENTIRE ARENA IS LAUGHTER! THIS IS... THIS IS BEAUTIFUL AND TERRIFYING IN EQUAL MEASURE! WAIT. WAIT. CONSUME IS OPENING HIS HAND. WHY IS CONSUME OPENING HIS HAND.']"},
+    {t:"ultimate",tx:"ABYSSAL MAW: TOTAL DEVOUR · CONSUME\nHUNGER CORE: 70 → 100.\n\nConsume opens his hand.\n\nHe eats the domain.\n\nThe entire Cacophony Domain. The laughter. The frequency. The spatial effect. The structural property of Noah's fourteen years of finding everything funny. He eats all of it. In four seconds. The arena goes silent.\n\nNot the silence of nothing.\nThe silence of everything being somewhere else.\n\nConsume closes his hand."},
+    {t:"arena-feed",tx:"[ARENA ANNOUNCER: 'CONSUM... HE JUST... HE ATE THE DOMAIN. HE ATE A DOMAIN EXPANSION. THE ENTIRE CACOPHONY DOMAIN. GONE. WE HAVE NO CLASSIFICATION FOR THIS. WE HAVE NO CLASSIFICATION FOR ANY OF THIS!']"},
+    {t:"consume-entry",tx:"He turns. He points at Noah. He sends his sixth message - the longest of the six, longer than all five combined. It says:\n\n'I've been here the whole time.'\n\nThen he fires everything back. Fourteen years of compressed laughter converted through the Abyssal Maw into a single beam of pure returned damage. Noah barely has time to register that the domain is gone before the beam hits him."},
+    {t:"critical",tx:"Abyssal Maw: Domain eaten. Return beam: Noah -38. Noah Laughter CORE: 60 → 22 (domain consumed). Arena silence: 8 seconds.",dmg:[{l:"Cacophony Domain: CONSUMED",c:"dc-cyan"},{l:"Noah -38 (returned)",c:"dc-cyan"},{l:"Noah CORE: 22",c:"dc-cyan"},{l:"Arena silent: 8s",c:"dc-white"}]},
+    {t:"reaction",tx:"Everyone stops.\n\nJay stops.\nAlex stops.\nEnric stops.\nBreezy stops.\n\nEight seconds of everyone in the arena looking at Consume.\n\nAdo, from where he is standing, says one thing: 'OH NAH.'"},
+    {t:"spk-ado",tx:"'no but wait. no no no. he just - he ate it. he ATE the domain. he ate Noah's WHOLE domain. I've been out here doing Italian Brainrot and this man has been EATING things the whole time?? ok ok ok. I need to rethink everything. I need to rethink my entire positioning strategy starting from Phase 1. I have made an error. The error was underestimating the quiet guy. classic error. I will not make it again. I will also not survive to not make it again. but still.'",spk:"ado"},
+    {t:"consume-entry",tx:"Consume does not celebrate. He goes back to standing still. His Hunger CORE is at 100. The Abyssal Maw is still active. He looks at what is left of the arena and for the first time since Phase 1, he does something he has not done before.\n\nHe starts walking toward people."},
+    {t:"arena-feed",tx:"[WARNING: ABYSSAL MAW ACTIVE. CONSUME'S HUNGER CORE AT 100. ARENA STRUCTURAL INTEGRITY AT 67%. DOMAIN-CLASS TECHNIQUE CONSUMED AND REDIRECTED AT FULL YIELD. WE SUGGEST NOT BEING CLOSE TO THIS CHARACTER.]\n[SECONDARY WARNING: Consume is moving. We repeat: Consume is moving toward other fighters. This has not happened before. We have no precedent for this. We are scared to report this. We are reporting it anyway.]"},
+    {t:"normal",tx:"Jay and Consume exchange blows for the first time in the entire battle. Jay's grief-charged Star of David blast hits Consume for 22. Consume's Abyssal Maw returns 11 of it instantly. Jay adjusts. They fight for eight seconds. It is the first time all battle two people have exchanged blows who have never interacted before and the weight of the late-game hangs over every hit. The arena knows it is running out of time."},
+    {t:"critical",tx:"Jay vs Consume: Jay -11 (returned). Consume HP: 35 → 24. Ado Italian Brainrot final phase: Jay -20, Enric -18, Consume -12. Breezy Time Stop + Esdeath: Ado -22.",dmg:[{l:"Jay -11 (Consume return)",c:"dc-cyan"},{l:"Ado Brainrot: Jay -20, Enric -18",c:"dc-purple"},{l:"Breezy Esdeath: Ado -22",c:"dc-pink"},{l:"Consume HP: 24",c:"dc-cyan"}]},
+  ],
+  hp:{jacob:0,jayash:0,noah:0,enric:0,ado:0,alex:32,consume:0,breezy:0,jeon:0},
+  hpActual:{jacob:0,jayash:29,noah:0,enric:0,ado:0,alex:32,consume:24,breezy:20,jeon:0},
+  core:{jacob:0,jayash:98,noah:22,enric:83,ado:62,alex:78,consume:100,breezy:80,jeon:0},
+  dead:["jacob","jeon","ash"],
+  st:{jacob:"ELIMINATED",jayash:"JAY · SPIRAL ACTIVE",noah:"CRITICAL · CORE 22",enric:"CRITICAL",ado:"CRITICAL",alex:"EXISTENT · MORALE 80",consume:"ACTIVE · HUNGER 100",breezy:"CRITICAL",jeon:"ELIMINATED"}
+},
+
+{
+  num:"12",title:"ADO ASCENDS · JACOB'S SEESAW",sub:"Five Copies Collected. The Seesaw Drops. Ado Goes At One Hundred Percent.",
+  entries:[
+    {t:"flavor",tx:"Ado has been at thirty percent this whole fight. He has been treating it like a test run. He now has five Echo Copies. He has been waiting for this since Phase 1. He deploys the Jacob Seesaw."},
+    {t:"arena-feed",tx:"[ARENA ANNOUNCER: 'ADO IS AT 30% OUTPUT! THIS MAN HAS BEEN PLAYING ON EASY MODE! FIVE VOICES COLLECTED! THE JACOB SEESAW IS... WHAT IS THAT? WHAT IS MATERIALIZING IN THE CENTER OF THE ARENA? THAT IS PHYSICALLY IMPOSSIBLE!']"},
+    {t:"spk-alex",tx:"Alex watches Ado deploy the seesaw. He rolls three dice. 17. 'The seesaw is chaos theory made physical,' he says. 'It shouldn't work. It works anyway. That's... actually kind of beautiful.' He pockets the dice. 'Ado at 100% is going to be interesting.'",spk:"alex"},
+    {t:"spk-ado",tx:"'ok ok ok. five voices. I have five voices. Echo Copy complete. Jacob Seesaw: UNLOCKED.'\n\nA massive seesaw materializes in the center of the arena. It is enormous. It is deeply stupid. It makes no physical sense whatsoever. It is perfectly balanced until Ado sends his fifth mafia member to one end and it immediately becomes a weapon. The seesaw launches Enric into the air for 28 damage and brings the other end crashing down on Consume for 22.\n\n'I AM SO BACK,' Ado says. 'I have been so back this whole time and nobody NOTICED. that's on me. that's my fault. I should have deployed the seesaw earlier. lesson learned.'",spk:"ado"},
+    {t:"arena-feed",tx:"[ARENA ANNOUNCER: 'THE SEESAW IS WORKING! ENRIC IS IN THE AIR! CONSUME JUST GOT HIT BY SOMETHING THAT LOOKS LIKE A MEME MADE PHYSICAL! ADO IS AT 100%! THE CONTRADICTION CORE IS MAXING OUT!']"},
+    {t:"spk-ado",tx:"Italian Brainrot activates at 100%. Not 80. Not the reduced output from Jacob's death. Full. He fires Geometry Dash patterns at everything. The TADC geometry shifts color. Ten mafia members materialize. He fires the Oh Nah at Enric's Fata Blast - times it perfectly - cancels the blast entirely. Then the reflect triggers. The Fata Blast comes back at Enric for full damage.\n\n'OH NAH WORKS. IT ACTUALLY WORKS. I HAVE BEEN PRACTICING THIS.'",spk:"ado"},
+    {t:"critical",tx:"Jacob Seesaw: Enric -28, Consume -22. Oh Nah perfect reflect: Enric -26 (own attack). Ado Italian Brainrot 100%: Jay -20, Breezy -18. Enric total this phase: -54.",dmg:[{l:"Enric -28 (Seesaw)",c:"dc-purple"},{l:"Consume -22 (Seesaw)",c:"dc-purple"},{l:"Enric -26 (Oh Nah reflect)",c:"dc-purple"},{l:"Jay -20, Breezy -18",c:"dc-purple"},{l:"Ado CORE: CONTRADICTION 100",c:"dc-purple"}]},
+    {t:"parallel",tx:"Enric vs Ado: story vs nonsense. The linear narrative against the force that refuses to participate in narrative at all. Enric's Narrative CORE demands a beginning, middle, end. Ado's Contradiction CORE exists precisely to defy that structure. For eight seconds in Phase 12, Ado won. The Oh Nah made the story go backward. Enric did not enjoy this. He is not supposed to enjoy this. He keeps fighting."},
+    {t:"breezy-entry",tx:"Breezy fights Ado during this phase and it is the most stylish thing in the arena right now and nobody is watching because everyone is watching the Seesaw. He chains Esdeath into Rem into Marin in a three-waifu combo that deals 35 to Ado over six seconds. His Flow CORE is at 82. He has not been touched once in this sequence. He is moving like water around Ado's Geometry Dash patterns. Zero Contact almost active."},
+    {t:"arena-feed",tx:"[ARENA FEED: Jacob Seesaw classified as a memetic-physical hybrid weapon. Classification unprecedented. The Seesaw has no business existing in this arena. It exists anyway. This is consistent with Jacob's overall presence in this battle.]\n[NOTE: Ado's Contradiction CORE hit 100 on the Oh Nah reflect. For three seconds he was the most dangerous thing in this arena. He was eliminated two minutes later. These two facts are both true.]"},
+    {t:"ko",tx:"ADO · ELIMINATED",sub:"He was always at thirty percent until the very end when he was at one hundred percent and even at one hundred percent he was treating it like a game. The Jacob Seesaw hit Enric for 28. The Oh Nah landed perfect. The Contradiction CORE hit 100. He deployed everything he had and it was real and it was devastating and it was beautiful. The brainrot does not stop when he falls. It echoes for two phases. He would be delighted to know this."},
+  ],
+  hp:{jacob:0,jayash:0,noah:0,enric:0,ado:0,alex:32,consume:0,breezy:0,jeon:0},
+  hpActual:{jacob:0,jayash:9,noah:0,enric:0,ado:0,alex:32,consume:2,breezy:2,jeon:0},
+  core:{jacob:0,jayash:96,noah:22,enric:70,ado:0,alex:76,consume:98,breezy:82,jeon:0},
+  dead:["jacob","jeon","ash","ado"],
+  st:{jacob:"ELIMINATED",jayash:"JAY · 9 HP",noah:"CRITICAL",enric:"CRITICAL · ADO HIT HARD",ado:"ELIMINATED · slay",alex:"EXISTENT · MORALE 76",consume:"2 HP · WORTH IT",breezy:"2 HP · FLOW 82"}
+},
+
+{
+  num:"13",title:"FRACTURES · RETURN BY DEATH",sub:"Breezy Dies. Breezy Comes Back. He Dies Again. Consume Falls. The Arena Narrows.",
+  entries:[
+    {t:"flavor",tx:"Four above 1 HP. Jay at 9. Alex at 32. And the fringes: Consume at 2. Breezy at 2. The arena has been going for thirteen phases and it is not done."},
+    {t:"arena-feed",tx:"[ARENA ANNOUNCER: 'CRITICAL HP SCENARIO! JAY AT 9! ALEX AT 32! CONSUME AND BREEZY BOTH AT 2! THIS IS THE FRINGE ZONE! ANYTHING CAN HAPPEN! WE REPEAT: ANYTHING. CAN. HAPPEN.']"},
+    {t:"breezy-entry",tx:"Jay's grief-charged Star of David blast hits Breezy at point blank. The math is clear. Breezy goes to zero HP."},
+    {t:"arena-feed",tx:"[ARENA ANNOUNCER: 'BREEZY IS DOWN! WAIT! WAIT! SOMETHING IS... WHAT IS HAPPENING TO HIS CORE METER? THE RETURN BY DEATH IS ACTIVATING!']"},
+    {t:"rbd-entry",tx:"RETURN BY DEATH ACTIVATES · BREEZY\nRBD meter: 50% remaining.\n\nThe arena resets around Breezy. Not the battle. Not the HP of anyone else. Just him. He comes back at 50 HP. He is standing in the same position. Jay is looking at his hands. The blast mark is there. Breezy is also there.\n\nBreezy says: 'I know what I look like right now.'\n\nHe extends both hands."},
+    {t:"arena-feed",tx:"[ARENA ANNOUNCER: 'BREEZY IS BACK! HE IS AT 50 HP! AND HE IS DEPLOYING EVERY WAI FU. ALL OF THEM. MARIN. ZERO TWO. ALBEDO. MIKASA. ESDEATH. REM. THIS IS NOT A DRILL!']"},
+    {t:"breezy-entry",tx:"Every waifu he has. All of them. Marin. Zero Two. Albedo. Mikasa. Esdeath. Rem. Every summon he has used across thirteen phases arrives simultaneously. The arena is suddenly very crowded. His Flow CORE hits 90 - the highest it has been all battle. His Zero Contact state is one second away from activating."},
+    {t:"ultimate",tx:"ZERO CONTACT: PERFECT FLOW · BREEZY\nFLOW CORE: 90 → 100.\n\nTime slows around Breezy. Not stopped. Slowed. He moves through everything. Jay fires at him twice. Both shots pass through the space Breezy was standing in a quarter-second ago. Enric fires a Fata Blast. Breezy is somewhere else by the time it arrives. He is chaining attacks through six waifus simultaneously, moving in patterns that do not repeat, smooth as something that has been waiting to move like this for thirteen phases and is finally allowed to.\n\nFor twenty seconds, Breezy is untouchable."},
+    {t:"parallel",tx:"Breezy vs Noah: perfect calm versus chaos joy. Breezy moved with calculation so precise it looked effortless. Noah moved with laughter so real it looked like not moving at all. Both were untouchable in their peaks. Both peaked and passed. That is the arc. That is the whole arc."},
+    {t:"sad",tx:"Jay fires a third time. He adjusts for the pattern. He has been watching Breezy move for thirteen phases and he has the timing now. The shot lands.\n\nReturn by Death: 0%.\n\nBreezy at 0 HP. This time there is no coming back.\n\nHis waifus stay. The arena does not know how to dismiss them. They stand there."},
+    {t:"ko",tx:"BREEZY · ELIMINATED · THE FLOW WAS REAL",sub:"He climbed the stairs and the arena felt it. He deployed six waifus and none of them were wasted. He used Return by Death and came back and used Zero Contact and was untouchable for twenty seconds and then Jay learned the pattern and the second death was permanent. The waifus remain in the arena. Nobody knows how to send them home."},
+    {t:"consume-entry",tx:"Consume is at 2 HP. He has been at 2 HP since Phase 11. He has been standing on that number like it is just another place to stand. He sends his seventh message. It is four words. 'I've been here. Thanks.' He turns to face whoever hits him next. He is at 2 HP and the Abyssal Maw is still technically open and he would not have it any other way."},
+    {t:"sad",tx:"Enric fires the Fata Linear Story Blast at Consume. The Linear Story Space: Perfect Narrative is beginning to activate at the edges of Enric's perception. The blast lands. Consume at 2 HP takes 28. The math is not kind."},
+    {t:"ko",tx:"CONSUME · ELIMINATED · HE WAS HERE THE WHOLE TIME",sub:"70,000 messages. 46 were his. He ate a domain expansion. He walked toward people for the first time in thirteen phases. He sent seven messages in this battle. The seventh was four words. He was here the whole time. He was always going to be here until the end. This is the end. He is still here in the only way that matters."},
+    {t:"critical",tx:"Breezy: eliminated by Jay (RBD expired). Consume: eliminated by Enric. Arena: Jay (9 HP), Alex (32 HP), Noah (critical), Enric (critical). Four remain.",dmg:[{l:"Breezy: RBD 0% (Jay)",c:"dc-red"},{l:"Consume -28 (Enric, fatal)",c:"dc-red"},{l:"Arena: 4 remain",c:"dc-white"}]},
+    {t:"arena-feed",tx:"[ARENA FEED: Breezy's waifus remain on the field. Six of them. Structural analysis indicates they will remain until manually dismissed. The cleanup crew has been notified. The cleanup crew is confused.]\n[Consume's Hunger CORE was at 98 when he fell. He was two points from something. We will never know what.]"},
+  ],
+  hp:{jacob:0,jayash:0,noah:0,enric:0,ado:0,alex:32,consume:0,breezy:0,jeon:0},
+  hpActual:{jacob:0,jayash:9,noah:6,enric:0,alex:32,consume:0,breezy:0,jeon:0,ado:0},
+  core:{jacob:0,jayash:94,noah:22,enric:82,ado:0,alex:74,consume:0,breezy:0,jeon:0},
+  dead:["jacob","jeon","ash","ado","breezy","consume"],
+  st:{jacob:"ELIMINATED",jayash:"JAY · 9 HP",noah:"NOAH · 6 HP",enric:"CRITICAL",ado:"ELIMINATED",alex:"EXISTENT · MORALE 74",consume:"ELIMINATED · was here",breezy:"ELIMINATED · WAIFUS REMAIN"}
+},
+
+{
+  num:"14",title:"ALEX UNRAVELS",sub:"The Morale Runs Out. All Fiction Erases The Copy. It Fires Anyway. The Nonexistent Takes Over.",
+  entries:[
+    {t:"flavor",tx:"Alex's morale has been running down since Phase 8. He spent it on every calculation, every stat boost, every moment of choosing to stay Existent in a room this full of grief. The number was always going to reach zero. The question was only when."},
+    {t:"arena-feed",tx:"[ARENA ANNOUNCER: 'ALEX'S MORALE IS AT 22! THIS IS THE LOWEST IT HAS BEEN ALL BATTLE! THE EXISTENT IS FADING! SOMETHING IS TAKING HIS PLACE! WE DO NOT KNOW WHAT THAT SOMETHING IS!']"},
+    {t:"alex-stat",tx:"[MORALE: 22]\n[NONEXISTENT: getting louder]\n[VOLITION: Hold. Use the Volition. This is what it is for. Mental fortitude. Stay Existent. You can still do this.]\n[EXISTENT: I need to use the Perfect Copy. Now. While I still can.]\nAlex watches Enric fight. Enric has been fighting for fourteen phases. Crying for fourteen phases. Not once pausing. Alex watches this. His Logic is running: piece together what it means that someone cries this much and keeps fighting. What that level of sincere feeling actually is."},
+    {t:"alex-stat",tx:"[LOGIC: Piece it together. He means it. Every word. Every single time he has said billions must read, he has meant it. The crying is not performance. The crying is what happens when something is real to you and you cannot get enough people to understand why. He has been fighting for a story. That is the whole thing. That is everything.]\n[EMPATHY: Let the world pour in one last time, Alex. Pour le Revachol.]\nAlex's eyes close for two seconds. They open. He says, clearly and deliberately:"},
+    {t:"sacrifice",tx:"'Let's LARP.'"},
+    {t:"sacrifice",tx:"He raises the Perfect Copy. He has been watching Enric for fourteen phases. He has the vocabulary escalation memorized. He has the exact weight of the sincerity mapped with Visual Calculus. One Perfect Copy. One."},
+    {t:"spk-enric",tx:"Enric sees the Copy charging. He knows what it is. He pulls Search Up All Fiction.\n\n'Make it as if it never happened.'\n\nAll Fiction fires. The Perfect Copy begins to unravel at the edges. The words start to disappear. The aura starts to fade.",spk:"enric"},
+    {t:"sacrifice",tx:"The Copy is half-gone.\n\nIt fires anyway.\n\nBecause Alex meant it. Not Enric's meaning - Alex's meaning. The specific meaning of someone who has been watching something sincere for fourteen phases and finally understood it. You cannot erase sincerity with All Fiction. You can erase the technique. The feeling fired through the technique is a different thing.\n\n'BILLIONS MUST READ FATA.' Alex's voice breaks on the word apogee. He does not know why. Half the blast fires. Enric takes 18 damage from his own technique and staggers."},
+    {t:"sad",tx:"The morale hits zero."},
+    {t:"alex-stat",tx:"[MORALE: 0]\n[NONEXISTENT ALEX: 100%]\n[EXISTENT: I don't wanna be this kind of animal anymore.]\n[NONEXISTENT: ...]\n[EXISTENT: Take care of Jay. Please.]\n[NONEXISTENT: ...]"},
+    {t:"rage-entry",tx:"Nonexistent Alex takes full control. The white suit is gone. The cigarette is gone. The morale is gone. What remains is the void wearing the shape of someone who once danced alone in a room and called it real. The disco plays one note, slow, then stops. Nonexistent Alex fires everything: disco-based void attacks, motorics fully engaged, body skills at maximum with zero morale cost because there is no morale left. It hits everyone for 18 simultaneously. Then it turns inward."},
+    {t:"sacrifice",tx:"The insanity fires. Everything left, compressed into one final move. It is enormous. The arena fills with something that is either everything or nothing. This time it is not nothing."},
+    {t:"critical",tx:"Perfect Copy Fata (half): Enric -18. Nonexistent void burst: ALL -18. Insanity: ALL -24. Alex: eliminated from recoil.",dmg:[{l:"Enric -18 (half-copy)",c:"dc-pink"},{l:"ALL -18 (void burst)",c:"dc-pink"},{l:"ALL -24 (insanity)",c:"dc-pink"},{l:"Alex: ELIMINATED",c:"dc-pink"}]},
+    {t:"parallel",tx:"Jay vs Alex: emotion vs thought. Jay fired because he felt it. Alex measured because he had to. In the end emotion is still standing and thought is not. Jay would not want it framed that way. Alex would say: the Volition should have held longer. The Volition held long enough."},
+    {t:"elim-sad",tx:"ALEX · ELIMINATED · POUR LE REVACHOL",sub:"The morale ran out. The Nonexistent took over and did what the Nonexistent does: spent everything. The disco played him out. It was a slow song. The Perfect Copy fired through All Fiction because he meant it. Jay is alone now the way Jay was alone before Alex was born and some solitudes are older than the friendships that filled them."},
+  ],
+  hp:{jacob:0,jayash:0,noah:0,enric:0,ado:0,alex:0,consume:0,breezy:0,jeon:0},
+  hpActual:{jacob:0,jayash:2,noah:6,enric:0,alex:0,consume:0,breezy:0,jeon:0,ado:0},
+  core:{jacob:0,jayash:92,noah:22,enric:80,ado:0,alex:0,consume:0,breezy:0,jeon:0},
+  dead:["jacob","jeon","ash","ado","breezy","consume","alex"],
+  st:{jacob:"ELIMINATED",jayash:"JAY · 2 HP",noah:"NOAH · CRITICAL",enric:"CRITICAL",ado:"ELIMINATED",alex:"ELIMINATED · VOID",consume:"ELIMINATED",breezy:"ELIMINATED",jeon:"ELIMINATED"}
+},
+
+{
+  num:"15",title:"NOAH'S EMERGENCY · THREE MOMENTS",sub:"Three Times Enric Almost Loses. Three Times He Doesn't. The Jackpot Opens.",
+  entries:[
+    {t:"flavor",tx:"Three remain. Jay. Noah. Enric. The arena is quiet in the specific way of rooms that have held too much. The Something Just Like This OST is not playing. Nobody is brave enough to notice out loud."},
+    {t:"arena-feed",tx:"[ARENA ANNOUNCER: 'THREE REMAIN! JAY, NOAH, ENRIC! THIS IS THE FINAL ACT! THE ARENA IS AT MAXIMUM CALIBRATION! MULTIVERSAL+ OUTPUT DETECTED! THE CHAMPIONSHIP WILL BE DECIDED IN THE NEXT FEW PHASES!']"},
+    {t:"sad",tx:"Jay is at 2 HP. He is still standing. He is standing because willpower is a real thing and because Ash's half of it did not leave when Ash did. He raises the Star of David Blast one final time. The grief aura fires everything it has left."},
+    {t:"arena-feed",tx:"[ARENA FEED: Three moments in Phase 15 where this battle could have ended with someone other than Enric standing. We are logging all three.]"},
+    {t:"rage-entry",tx:"MOMENT ONE: Jay's grief blast hits Enric for 26. Enric staggers. Enric's Narrative CORE drops to 40 - the lowest it has been all battle. The Linear Story Space flickers. The Perfect Narrative almost loses coherence. The story almost stops making sense. Enric takes three seconds to recover. He recovers. But for three seconds, anyone watching could have believed it was over."},
+    {t:"spk-enric",tx:"Enric catches himself. Literally - he grabs the Narrative CORE with both hands and pulls the story back into shape by force of will alone. 'The story does not end here,' he says, and he means it, and the meaning is what makes it true. The CORE stabilizes at 55. He fires back.",spk:"enric"},
+    {t:"rage-entry",tx:"MOMENT TWO: Noah's Laughter CORE, despite being at 22 after the domain consumption, has been slowly rebuilding from Noah laughing at his own situation - which he finds genuinely funny - and it hits 50. He fires a Cacophony shockwave at Enric. It deals 24 damage. Enric is down to 5 HP. Five. The @everyone is charging but it is not charged yet. Noah laughs at this specific situation. The laugh is enormous. For four seconds, nobody in the arena knows if Enric has enough left."},
+    {t:"spk-noah",tx:"'He's at five HP,' Noah says, and he is laughing, 'he's been crying for fifteen phases and he's at FIVE HP and he's still going. that's kind of insane. that's actually insane. that's the funniest thing that has happened in this entire fight.' He laughs. It costs him four seconds of combat positioning. Those four seconds are the difference.",spk:"noah"},
+    {t:"rage-entry",tx:"MOMENT THREE: Jay raises the Star of David Blast one final time. Everything Jay has - 2 HP, RAGE CORE at 92, Ash's Solo Leveling, everything - fires at Enric. If it lands full, Enric falls. The blast travels across the arena.\n\nNoah's laugh shockwave hits Jay simultaneously.\n\nAt 2 HP that is 6 HP of combined damage. At 2 HP that is a number Jay does not have.\n\nJay falls before the blast fully connects. The blast clips Enric for 12 instead of the full 20. Enric is at 3 HP. Not 0. 3."},
+    {t:"elim-sad",tx:"JAY · ELIMINATED · HE HELD THE BOOK UNTIL THE END",sub:"Eight phases of fighting after Ash fell. Two HP for the last three phases. Every hit survived through willpower and the Spiral Power and the full inheritance of everyone who got him here. He held Rent a Girlfriend until he could not hold anything anymore. The Israeli Aura does not disappear. It becomes part of the arena's permanent air."},
+    {t:"reaction",tx:"The arena is very quiet. Noah is laughing. Enric is crying. The Laughter and the Tears are the last two sounds in the building. Everyone else has gone home."},
+    {t:"jackpot-entry",tx:"Noah is at 6 HP. Enric is at 3 HP. Noah scans the field. He has been keeping the Jackpot in reserve for exactly this kind of situation - for the situation where the math does not work but the laugh is still real. He looks at his own HP. He activates it."},
+    {t:"jackpot-entry",tx:"The Jackpot opens. The Mortality Severance window opens. Noah is structurally unkillable for the next several minutes and the look on his face is not triumph. It is the look of someone who has been laughing for fifteen phases and finds the continued absurdity of his own survival genuinely, deeply funny. The Laughter CORE begins rebuilding automatically. Slowly. 22 → 28 → 35. The jackpot heals him one HP per second."},
+    {t:"critical",tx:"Jay: eliminated at 2 HP (Noah shockwave). Jay final blast: Enric -12 (partial). Enric: 3 HP. Noah: Jackpot active. Noah heals: +1/second. Jackpot window: several minutes.",dmg:[{l:"Jay eliminated",c:"dc-blue"},{l:"Enric: 3 HP remaining",c:"dc-red"},{l:"Noah: JACKPOT ACTIVE",c:"dc-green"},{l:"Noah heals: +1/sec",c:"dc-green"}]},
+  ],
+  hp:{jacob:0,jayash:0,noah:6,enric:3,ado:0,alex:0,consume:0,breezy:0,jeon:0},
+  core:{jacob:0,jayash:0,noah:50,enric:55,ado:0,alex:0,consume:0,breezy:0,jeon:0},
+  dead:["jacob","jeon","ash","ado","breezy","consume","alex","jay"],
+  st:{jacob:"ELIMINATED",jayash:"ELIMINATED",noah:"JACKPOT ACTIVE · HEALING",enric:"3 HP · STILL MOVING",ado:"ELIMINATED",alex:"ELIMINATED",consume:"ELIMINATED",breezy:"ELIMINATED",jeon:"ELIMINATED"}
+},
+
+{
+  num:"16",title:"ALL FICTION · THE FINAL WORD",sub:"Enric Makes It As If It Never Happened. Noah Fights On Laughter Alone. The @everyone Fires.",
+  entries:[
+    {t:"flavor",tx:"Two remain. Noah. Enric. The arena has seen nine people fall. It is very quiet. The right song for this moment does not exist yet."},
+    {t:"spk-enric",tx:"Enric is at 3 HP. He has been fighting for sixteen phases. He has been crying for sixteen phases. The Narrative CORE is at 55 - recovering. He looks at Noah. He looks at the Jackpot window. He reaches for Search Up All Fiction.\n\n'The Jackpot. Make it as if it never happened.'\n\nAll Fiction fires.",spk:"enric"},
+    {t:"ultimate",tx:"LINEAR STORY SPACE: PERFECT NARRATIVE · ENRIC\nNARRATIVE CORE: 55 → 100.\n\nThe arena restructures around Enric's story. A beginning. A middle. An end. The fight now has a shape that it did not have before. The Jackpot is part of Noah's story. Enric's All Fiction does not erase Noah. It erases the Jackpot. The immortality. The mortality severance window. He makes it as if the Jackpot never opened.\n\nNoah is mortal again.\nNoah at 6 HP is mortal again.\nThis is the end of something."},
+    {t:"spk-noah",tx:"Noah looks at where the Jackpot window was. He looks at Enric. He laughs.\n\nFull volume. Real volume. The kind of laugh that costs something and does not care.\n\n'ok,' he says, 'ok. I can work with this.' His Laughter CORE is at 50. He does not need the Jackpot. He has the panty-forged transcendence. He has fifteen phases of laughter stored in his body. He charges the Cacophony shockwave.\n\nHe is going to fight Enric on raw laughter alone. That is what he has. He is going to use it.",spk:"noah"},
+    {t:"sad",tx:"Enric is at 3 HP. He has been fighting since before anyone else arrived. He has been crying for sixteen phases. Not once stopping. Not once flinching. The Narrative CORE at 100 means the story is going the way it was always going to go. He looks at Noah. He loads the final @everyone. The Billions Must Read Aura pulses outward at maximum power."},
+    {t:"sad",tx:"Noah takes every hit Enric fires. The Fata Linear Story Blast. The Billions Must Read at full pulse. The vocabulary escalation past apogee, past zenith, past divine, into words Enric is generating in real time while weeping because the English language ran out somewhere around Phase 9 and he has been improvising ever since. Noah takes it all and laughs. His HP is climbing toward something unsustainable but it is climbing. The laughter is real and that is enough. For a while."},
+    {t:"jackpot-entry",tx:"Noah fires the Cacophony shockwave at Enric. Full power. Everything left. The shockwave is made of sixteen phases of laughter and it carries the weight of all of them. It deals 18 to Enric. Enric at 3 HP plus 18 damage should be Enric at -15. Enric at -15 is not standing.\n\nEnric at 3 HP takes 18 damage.\n\nHe takes 5 HP of it.\n\nThe Narrative CORE at 100 means the story is progressing correctly. The story at this point in the narrative has Enric still standing. He is still standing. The last 13 damage hits the story instead of him. This is what Perfect Narrative does at maximum. It was always going to come to this."},
+    {t:"sad",tx:"Noah reads every word of the final @everyone as it fires at him. The Jackpot is closed. The transcendence the panties gave him was freedom from consequence but it was never freedom from feeling. He has been laughing for sixteen phases. At the last words, at the word masterpiece, at the specific weight of someone who means every single syllable, the laugh shifts."},
+    {t:"sad",tx:"The laughter cracks.\n\nNot because it is weak. Because it met something real."},
+    {t:"critical",tx:"Final @everyone: Noah -6 (fatal). Enric: standing. The battle is over.",dmg:[{l:"Noah -6 (fatal @everyone)",c:"dc-red"},{l:"Enric: CHAMPION",c:"dc-red"},{l:"Narrative CORE: 100",c:"dc-red"}]},
+    {t:"ko",tx:"NOAH · ELIMINATED · THE LAUGH NEVER STOPPED",sub:"He laughed for sixteen phases. He ate every hit Enric fired and laughed through it. The laughter cracked once at the very end - at the word masterpiece - because it met something real and the real thing reached him. He was still laughing as the @everyone landed. He is still laughing somewhere in whatever comes after HP reaches zero. The panties were right about him. They were right about everything."},
+    {t:"winner-entry",tx:"ENRIC FATA · UNDISPUTED CHAMPION",sub:"Final HP: 38. Narrative CORE: 100. Never stopped. Never stopped crying. Means every word. Billions must read Fata."},
+    {t:"flavor",tx:"The arena was quiet now.\n\nFor the first time all day, nobody was talking.\n\nEnric stood in the center of what was left. He was still crying. He had been crying for sixteen phases and the end of the fight did not change that because the story was not over, the story was never going to be over, there was always another person who had not read it yet.\n\nThe silence was not peace.\n\nIt was what was left."},
+    {t:"arena-feed",tx:"[ARENA FEED: Battle concluded. Duration: sixteen phases. Casualties: eight. Champion: Enric Fata. Narrative CORE: 100 at time of victory. Burger CORE of Jacob: flatlined at elimination. Laughter CORE of Noah: 50 at elimination. Rage CORE of Jay: 92 at elimination.]\n[NOTE: The Israeli Aura is still in the arena walls. Jacob's burger is still posted on the server. Breezy's waifus are still here. The complement heals stopped three seconds after Jeon fell and have not restarted.]\n[NOTE: The arena is quiet. It has never been quiet before.]\n[END LOG.]"},
+  ],
+  hp:{jacob:0,jayash:0,noah:0,enric:38,ado:0,alex:0,consume:0,breezy:0,jeon:0},
+  core:{jacob:0,jayash:0,noah:0,enric:100,ado:0,alex:0,consume:0,breezy:0,jeon:0},
+   dead:["jacob","jeon","ash","ado","breezy","consume","alex","jay","noah"],winner:"enric",
+   st:{jacob:"ELIMINATED",jayash:"ELIMINATED",noah:"ELIMINATED · still laughing",enric:"CHAMPION",ado:"ELIMINATED",alex:"ELIMINATED",consume:"ELIMINATED",breezy:"ELIMINATED",jeon:"ELIMINATED"}
+},
+
+{
+  num:"17",title:"THE THREE-WAY DOMAIN CLASH · RULE COLLISION",sub:"Probability vs Narrative vs Contradiction. Reality Cannot Stabilize.",
+  entries:[
+    {t:"arena-feed",tx:"[ARENA ANNOUNCER: 'LADIES AND GENTLEMEN... WHAT ARE WE WITNESSING? ALL THREE DOMAIN EXPANSIONS ARE ACTIVE SIMULTANEOUSLY. THIS IS UNPRECEDENTED. THIS IS UNPRECEDENTED. WE ARE LITERALLY WATCHING THREE SEPARATE VERSIONS OF REALITY FIGHT FOR DOMINANCE. THE ARENA'S MULTIVERSAL CALIBRATION IS STRAINING. WE REPEAT: STRAINING.']"},
+    {t:"flavor",tx:"Three domains activate simultaneously. Alex's Elysium Override fractures the battlefield into overlapping timelines. Enric's Divine Narrative forces the entire space into a linear, structured story. Ado's Digital Ringleader transforms the clash into a scripted stage. Reality cannot stabilize."},
+    {t:"spk-alex",tx:"Alex raises his hand. 'Let's LARP. Elysium Override.' The dice materialize in his palm - not two dice anymore, but hundreds, thousands, cascading through infinite outcomes. 'Every action creates branches. Every branch is real. Until I decide otherwise.' The arena fractures into multiple overlapping realities.",spk:"alex"},
+    {t:"spk-enric",tx:"Enric wipes his tears. 'The ending was already written.' His voice resonates through dimensions. 'This arena becomes my story. My tragedy. My divine narrative.' The Linear Story Space begins to manifest, chapters opening like wounds.",spk:"enric"},
+    {t:"spk-ado",tx:"'ok ok ok WAIT WAIT WAIT,' Ado screams, 'PARADOX REFLECTION THEATER! I am the MAIN CHARACTER now! everyone else is... wait what are the other roles again?? does not matter! I am assigning roles!' His domain activates with a glitch effect.",spk:"ado"},
+    {t:"ultimate",tx:"THREE-WAY DOMAIN CLASH INITIATED\nReality cannot stabilize.\nAlex forces randomness through rolls.\nEnric forces inevitability through story progression.\nAdo forces contradiction through role inversion.\nThe arena begins to lag - literally - as reality struggles to process three incompatible rulesets simultaneously."},
+    {t:"alex-stat",tx:"[ELYSIUM OVERRIDE: ACTIVE]\n[Loaded Dice: initializing... probability skewing...]\n[Timeline fragments: stacking...]\n[Visual Calculus: processing three reality states...]\n[HALF LIGHT: This is the most beautiful thing I have ever calculated.]\n[VOLITION: Hold. We need to hold.]\nAlex watches the three domains collide and does not blink."},
+    {t:"arena-feed",tx:"[ARENA ANNOUNCER: 'ALEX IS FORCING RANDOMNESS! ENRIC IS FORCING STRUCTURE! ADO IS FORCING CHAOS! THE ARENA IS NOT DESIGNED FOR THIS! REPEAT: THE ARENA IS NOT DESIGNED FOR THREE DOMAIN EXPANSIONS FIGHTING FOR CONTROL SIMULTANEOUSLY!']"},
+    {t:"critical",tx:"Three domains active: Reality lag begins. All combatants experiencing temporal distortion. Domain authority conflicts resolve at random.",dmg:[{l:"ALL: Temporal distortion",c:"dc-yellow"},{l:"Domain clash: ACTIVE",c:"dc-purple"}]},
+  ],
+  hp:{jacob:0,jayash:0,noah:0,enric:45,ado:35,alex:40,consume:0,breezy:0,jeon:0},
+  core:{jacob:0,jayash:0,noah:0,enric:100,ado:80,alex:85,consume:0,breezy:0,jeon:0},
+  dead:["jacob","jeon","ash","breezy","consume"],
+  st:{jacob:"ELIMINATED",jayash:"ELIMINATED",noah:"ACTIVE",enric:"DOMAIN ACTIVE · NARRATIVE",ado:"DOMAIN ACTIVE · RINGLEADER",alex:"DOMAIN ACTIVE · ROLLING",consume:"ELIMINATED",breezy:"ELIMINATED",jeon:"ELIMINATED"}
+},
+
+{
+  num:"18",title:"IDENTITY BREAKDOWN · ROLES ASSIGNED",sub:"Ado Assigns Roles. Enric Overrides. Alex Rolls. Everything Conflicts.",
+  entries:[
+    {t:"arena-feed",tx:"[ARENA ANNOUNCER: 'ADO IS ATTEMPTING TO ASSIGN ROLES! THIS IS HIS DOMAIN'S PRIMARY MECHANISM! ENRIC IS FORCING EVERYTHING TO FOLLOW HIS NARRATIVE! ALEX IS ROLLING TO DETERMINE OUTCOMES! IT IS WORKING! IT IS ALL WORKING! BUT THEY ARE ALL WORKING AGAINST EACH OTHER!']"},
+    {t:"spk-ado",tx:"'ok roles roles roles! I am MAIN CHARACTER! Enric, you are... wait no you wrote this already. You are FINAL AUTHOR. Alex, you are VARIABLE PROTAGONIST. Noah, you are ANTAGONIST. and everyone else is... wait there is no one else. okay okay that is fine. ROLES ASSIGNED!'",spk:"ado"},
+    {t:"spk-enric",tx:"'All roles are already written.' Enric's voice cuts through Ado's assignment. 'The protagonist is the one who survives. The antagonist is the one who falls. The ending is predetermined. No role assignment changes what was always going to happen.'",spk:"enric"},
+    {t:"spk-alex",tx:"Alex rolls. High roll. 'I disagree.' He watches the timeline branch. 'My dice say otherwise. The story has multiple endings. I choose which one is real.' The Loaded Dice activate, subtly shifting probability toward outcomes where Alex wins.",spk:"alex"},
+    {t:"alex-stat",tx:"[LOADED DICE: ACTIVE]\n[Probability skewed: +15% favorable outcomes]\n[Roll result: 15 (CRITICAL SUCCESS)]\n[Perfect Copy Theater: available]\n[HALF LIGHT: The narrative does not know I exist yet.]\n[LOGIC: Make it know.]"},
+    {t:"flavor",tx:"Roles begin changing every second, causing abilities to misfire or duplicate. Ado's assigned roles conflict with Enric's predetermined story. Alex's dice reroute outcomes randomly. The paradox engine starts generating impossible states."},
+    {t:"spk-noah",tx:"'this is actually insane,' Noah says, laughing, 'you three are breaking reality trying to control it and I am just... here. watching. laughing. this is the funniest thing I have ever seen.' His laughter grows louder as the domains clash.",spk:"noah"},
+    {t:"arena-feed",tx:"[ARENA ANNOUNCER: 'THE ARENA IS EXPERIENCING... WE DO NOT HAVE A TERM FOR THIS. THREE INCOMPATIBLE SYSTEMS ARE FIGHTING FOR CONTROL OF THE SAME SPACE. NOAH IS SOMEHOW UNAFFECTED AND ENJOYING THIS IMMENSELY.']"},
+    {t:"critical",tx:"Role assignments: conflicting. Narrative authority: contested. Dice outcomes: stacking. Identity breakdown: IN PROGRESS.",dmg:[{l:"ALL: Identity confusion",c:"dc-yellow"},{l:"Abilities: misfiring",c:"dc-purple"}]},
+  ],
+  hp:{jacob:0,jayash:0,noah:0,enric:42,ado:32,alex:42,consume:0,breezy:0,jeon:0},
+  core:{jacob:0,jayash:0,noah:0,enric:98,ado:85,alex:88,consume:0,breezy:0,jeon:0},
+  dead:["jacob","jeon","ash","breezy","consume"],
+  st:{jacob:"ELIMINATED",jayash:"ELIMINATED",noah:"LAUGHING AT CHAOS",enric:"NARRATIVE CONFLICT",ado:"ROLE CONFLICT",alex:"LOADED DICE ACTIVE",consume:"ELIMINATED",breezy:"ELIMINATED",jeon:"ELIMINATED"}
+},
+
+{
+  num:"19",title:"TIMELINE SPLINTERING · IMPOSSIBLE STACKS",sub:"Alex Fragments Timelines. Enric Forces One. Ado Validates All Contradictions.",
+  entries:[
+    {t:"arena-feed",tx:"[ARENA ANNOUNCER: 'ALEX IS CREATING FRAGMENTED TIMELINES! MULTIPLE VERSIONS OF EVERYTHING ARE EXISTING SIMULTANEOUSLY! BUT ENRIC IS FORCING ONLY ONE TIMELINE TO BE REAL! AND ADO IS SAYING ALL CONTRADICTIONS ARE VALID! TIMELINES ARE STACKING INCORRECTLY!']"},
+    {t:"ultimate",tx:"FRAGMENTED TIMELINE CORE: ACTIVATED · ALEX\nMultiple outcomes exist simultaneously.\nEnric's domain forces: Only ONE timeline is real.\nAdo's domain forces: ALL contradictions are valid.\nResult: Timelines no longer branch... They STACK INCORRECTLY.\nImpossible overlap states begin manifesting."},
+    {t:"spk-alex",tx:"'Every timeline is real,' Alex says, watching dice cascade through infinite possibilities. 'Until I collapse them. The Fragmented Timeline Core lets me choose which version becomes the truth.' He selects a favorable outcome. Reality rewrites.",spk:"alex"},
+    {t:"spk-enric",tx:"'No.' Enric's single word resonates through all timelines. 'There is only one story. One ending. The narrative is linear. The ending is predetermined.' His Divine Narrative Zenith activates. The timelines begin to merge - toward his ending.",spk:"enric"},
+    {t:"spk-ado",tx:"'WAIT WAIT WAIT,' Ado shouts, 'if all contradictions are valid then EVERY timeline is real AND only one is real AND they are both true! That is not a paradox that is just... that is just TRUE! CONTRADICTION ENGINE: MAXIMUM!'",spk:"ado"},
+    {t:"flavor",tx:"The arena becomes a place where it happened, might happen, will never happen, and already ended all exist simultaneously. Time becomes meaningless. Space becomes optional. Logic takes a vacation."},
+    {t:"alex-stat",tx:"[EXISTENCE DEGRADATION: initializing on opponents...]\n[Reality Audit: processing Enric's narrative inconsistencies...]\n[Finding: 3 contradictions in Enric's story logic]\n[Punishment: pending...]\nAlex watches Enric's story struggle against three-way domain pressure."},
+    {t:"arena-feed",tx:"[ARENA ANNOUNCER: 'THE ARENA IS... WE DO NOT KNOW WHAT THE ARENA IS ANYMORE. MULTIPLE VERSIONS OF THE ARENA EXIST. THREE ARENA ANNOUNCERS ARE REPORTING THREE DIFFERENT EVENTS SIMULTANEOUSLY. WE ARE ALL CORRECT. WE ARE ALL WRONG.']"},
+    {t:"critical",tx:"Timeline stacking: impossible. Narrative authority: 33% contested. Loaded Dice: 18% favorable. Contradiction engine: OVERLOADED.",dmg:[{l:"ALL: Timeline confusion",c:"dc-yellow"},{l:"Reality: STACKING",c:"dc-purple"}]},
+  ],
+  hp:{jacob:0,jayash:0,noah:0,enric:40,ado:30,alex:44,consume:0,breezy:0,jeon:0},
+  core:{jacob:0,jayash:0,noah:0,enric:95,ado:90,alex:92,consume:0,breezy:0,jeon:0},
+  dead:["jacob","jeon","ash","breezy","consume"],
+  st:{jacob:"ELIMINATED",jayash:"ELIMINATED",noah:"UNTOUCHED BY LOGIC",enric:"NARRATIVE STRAINING",ado:"PARADOX OVERLOAD",alex:"TIMELINE CONTROL",consume:"ELIMINATED",breezy:"ELIMINATED",jeon:"ELIMINATED"}
+},
+
+{
+  num:"20",title:"NARRATIVE VS PROBABILITY VS CONTRADICTION",sub:"The Core Clash. Enric Writes. Alex Rolls. Ado Flips. Nothing Resolves.",
+  entries:[
+    {t:"arena-feed",tx:"[ARENA ANNOUNCER: 'THIS IS IT! THE CORE CLASH! ENRIC WRITES THAT ALEX FAILS THE ROLL! ALEX ROLLS FOR SUCCESS! ADO FLIPS THE OUTCOME! THE SAME EVENT IS HAPPENING, FAILING, NOT HAPPENING, AND ENDING SIMULTANEOUSLY!']"},
+    {t:"spk-enric",tx:"'Alex fails the roll.' Enric writes it. The words manifest. The arena accepts them - briefly.",spk:"enric"},
+    {t:"spk-alex",tx:"Alex rolls. High. 'Success.' The dice show 17. The narrative cracks.",spk:"alex"},
+    {t:"spk-ado",tx:"'flip flip flip flip,' Ado chants, 'success becomes failure becomes... wait that IS success! NO WAIT that is failure! flip flip FLIP! both are true! CONTRADICTION!'",spk:"ado"},
+    {t:"flavor",tx:"It succeeded.\nIt failed.\nIt never happened.\nIt already ended.\nReality cannot decide which version to commit to."},
+    {t:"spk-noah",tx:"Noah is laughing so hard he cannot breathe. 'you three are... you are literally fighting over what HAPPENED and what DID NOT HAPPEN and you are ALL WINNING and ALL LOSING and I CANNOT...' He runs out of air. Keeps laughing anyway.",spk:"noah"},
+    {t:"arena-feed",tx:"[ARENA ANNOUNCER: 'WE HAVE ACHIEVED QUANTUM COMBAT! THE ARENA EXISTS IN A SUPERPOSITION OF ALL POSSIBLE OUTCOMES! THIS IS TECHNICALLY CORRECT! THIS IS ALSO TERRIFYING!']"},
+    {t:"alex-stat",tx:"[Reality Audit: PUNISHMENT TRIGGERED]\n[Enric's narrative contains logical contradiction: story claims predetermined while simultaneously allowing variable outcomes]\n[Punishment: 18 damage to Narrative CORE]\n[This is what happens when you write a story about stories.]"},
+    {t:"critical",tx:"The same event: succeeded, failed, nonexistent, concluded. Enric Narrative CORE: 95 → 77. Alex probability: 22% favorable. Ado contradiction: ALL VALID.",dmg:[{l:"Enric: CORE -18",c:"dc-pink"},{l:"All: superposition",c:"dc-yellow"}]},
+  ],
+  hp:{jacob:0,jayash:0,noah:0,enric:38,ado:28,alex:44,consume:0,breezy:0,jeon:0},
+  core:{jacob:0,jayash:0,noah:0,enric:77,ado:92,alex:94,consume:0,breezy:0,jeon:0},
+  dead:["jacob","jeon","ash","breezy","consume"],
+  st:{jacob:"ELIMINATED",jayash:"ELIMINATED",noah:"DYING OF LAUGHTER",enric:"NARRATIVE DAMAGED",ado:"PARADOX THRIVING",alex:"CONTROLLING CHAOS",consume:"ELIMINATED",breezy:"ELIMINATED",jeon:"ELIMINATED"}
+},
+
+{
+  num:"21",title:"AUTHORITY BREAK · TRIGGER COLLISION",sub:"All Three Final Mechanics Attempt to Fire. Nothing Resolves.",
+  entries:[
+    {t:"arena-feed",tx:"[ARENA ANNOUNCER: 'ALL THREE DOMAIN EXPANSIONS ARE ATTEMPTING THEIR FINISHERS! ENRIC IS FORCING THE PREDETERMINED ENDING! ALEX IS TRIGGERING FINAL ROLL: ALL OR NOTHING! ADO IS PREPARING FINAL ACT: RUN IT BACK!']"},
+    {t:"ultimate",tx:"AUTHORITY BREAK EVENT\nAll three domains attempt full control simultaneously:\nEnric tries to force the ending.\nAlex triggers Final Roll: All or Nothing.\nAdo prepares Final Act: Run It Back.\nEach trigger interferes with the others."},
+    {t:"spk-enric",tx:"'The story ends NOW.' Enric speaks the ending into existence. The words begin to manifest. 'BILLIONS MUST READ. BILLIONS MUST UNDERSTAND. THE TRAGEDY IS COMPLETE.'",spk:"enric"},
+    {t:"spk-alex",tx:"'Final Roll.' Alex's dice explode outward. 'All or Nothing. I roll once. If I succeed, time resets to domain start with all advantages retained.' The dice fly. They spin. They wait.",spk:"alex"},
+    {t:"spk-ado",tx:"'RUN IT BACK!' Ado screams. 'EVERY attack! EVERY reversal! EVERY contradiction! ALL AT ONCE! Let them experience the FULL CONSEQUENCE of their OWN ACTIONS!' The glitch theater reaches maximum volume.",spk:"ado"},
+    {t:"flavor",tx:"Enric's ending gets rewritten mid-sentence.\nAlex's roll keeps resetting due to narrative interference.\nAdo's reversal keeps flipping outcomes before they finalize.\nThis creates a loop:\nENDING → RESET → REWRITE → FLIP → ENDING\nForever.\nAlmost."},
+    {t:"arena-feed",tx:"[ARENA ANNOUNCER: 'THE ARENA IS EXPERIENCING A LOGICAL IMPOSSIBILITY! THREE INCOMPATIBLE TRUTH VALUES ARE FIGHTING FOR SUPREMACY! THIS SHOULD NOT EXIST! THIS IS THEREFORE REAL!']"},
+    {t:"critical",tx:"Authority break: COMPLETE. Final mechanics: INTERFERING. Loop established: INFINITE. The battle approaches singularity.",dmg:[{l:"ALL: Authority stripped",c:"dc-yellow"},{l:"Domain singularity: IMMINENT",c:"dc-purple"}]},
+  ],
+  hp:{jacob:0,jayash:0,noah:0,enric:35,ado:25,alex:44,consume:0,breezy:0,jeon:0},
+  core:{jacob:0,jayash:0,noah:0,enric:75,ado:95,alex:96,consume:0,breezy:0,jeon:0},
+  dead:["jacob","jeon","ash","breezy","consume"],
+  st:{jacob:"ELIMINATED",jayash:"ELIMINATED",noah:"OBSERVING APOCALYPSE",enric:"ENDING INTERRUPTED",ado:"LOOP ESTABLISHED",alex:"ROLL PENDING",consume:"ELIMINATED",breezy:"ELIMINATED",jeon:"ELIMINATED"}
+},
+
+{
+  num:"22",title:"DOMAIN SINGULARITY · THE COLLAPSE",sub:"Reality Locks. The Loop Begins. Only Enric Breaks Through.",
+  entries:[
+    {t:"arena-feed",tx:"[ARENA ANNOUNCER: 'DOMAIN SINGULARITY ACHIEVED. THE BATTLEFIELD HAS ENTERED A PERMANENT PARADOX STATE WHERE: THE ENDING IS ALWAYS HAPPENING. THE ROLL IS ALWAYS BEING DECIDED. THE CONTRADICTION IS ALWAYS ACTIVE. NOTHING WILL EVER RESOLVE. EXCEPT...']"},
+    {t:"ultimate",tx:"DOMAIN SINGULARITY: ACHIEVED\nReality enters a locked paradox state where:\nThe ending is always happening.\nThe roll is always being decided.\nThe contradiction is always active.\nNothing resolves.\nEverything is true at the same time.\nForever."},
+    {t:"flavor",tx:"The arena doesn't explode.\nIt just... stops being consistent.\nAnd somewhere inside the collapse:\nEnric is still writing the ending.\nAlex is still rolling it.\nAdo is still flipping it.\nForever."},
+    {t:"spk-noah",tx:"'this is the greatest thing I have ever seen,' Noah wheezes, tears streaming, 'you three broke it. you actually BROKE reality. I am going to be laughing about this for ETERNITY.' He sits down. Keeps laughing.",spk:"noah"},
+    {t:"spk-enric",tx:"Enric looks at the paradox. He looks at Noah laughing. He looks at the story he has been trying to tell.\n\nAnd he makes a choice.\n\n'Fine.'\n\nHe tears a hole in his own domain. The ending he wrote - the predetermined conclusion - he burns it. Creates a new one. On the spot. 'The story does not end in a paradox.'",spk:"enric"},
+    {t:"spk-alex",tx:"'Noah.' Alex looks at him. 'Your laughter broke the logic loop. You were the variable none of us calculated.' He dismisses his dice. 'The probability is... irrelevant. The story chose.'",spk:"alex"},
+    {t:"spk-ado",tx:"'oh,' Ado says, 'OH. the joke was that the story was never about control. the joke was that we were ALL trying to control something that was never controllable. I GET IT NOW.' He laughs. 'I get it!'",spk:"ado"},
+    {t:"arena-feed",tx:"[ARENA ANNOUNCER: 'THE PARADOX IS... COLLAPSING? ENRIC IS BREAKING HIS OWN DOMAIN! THIS IS EITHER THE SMARTEST OR DUMBEST THING WE HAVE EVER SEEN! PROBABLY BOTH!']"},
+    {t:"critical",tx:"Domain singularity: COLLAPSING. Enric: breaking own domain. Alex: dismissing dice. Ado: accepting chaos. Noah: laughing at all of it.",dmg:[{l:"Domain singularity: BREAKING",c:"dc-yellow"},{l:"Paradox: collapsing",c:"dc-purple"}]},
+  ],
+  hp:{jacob:0,jayash:0,noah:0,enric:40,ado:22,alex:42,consume:0,breezy:0,jeon:0},
+  core:{jacob:0,jayash:0,noah:0,enric:85,ado:80,alex:85,consume:0,breezy:0,jeon:0},
+  dead:["jacob","jeon","ash","breezy","consume"],
+  st:{jacob:"ELIMINATED",jayash:"ELIMINATED",noah:"SAVED REALITY WITH HUMOR",enric:"DOMAIN SACRIFICE",ado:"PARADOX ACCEPTED",alex:"DICE DISMISSED",consume:"ELIMINATED",breezy:"ELIMINATED",jeon:"ELIMINATED"}
+},
+
+{
+  num:"23",title:"AFTERMATH · THREE STANDING",sub:"The Domains Fade. Four Remain. The True Final Battle Begins.",
+  entries:[
+    {t:"arena-feed",tx:"[ARENA ANNOUNCER: 'THE THREE-WAY DOMAIN CLASH HAS ENDED! DOMAIN EXPANSIONS DISSOLVING! THE ARENA IS RETURNING TO NORMAL... WELL, NORMAL FOR A FIGHT BETWEEN FOUR SUPERNATURAL BEINGS WITH GOD COMPLEXES!']"},
+    {t:"arena-feed",tx:"[ARENA ANNOUNCER: 'THE DOMAIN SINGULARITY HAS COLLAPSED! ENRIC BROKE HIS OWN DOMAIN TO ESCAPE! THIS IS UNPRECEDENTED! THE ARENA IS STABILIZING! FOUR COMBATANTS REMAIN! THIS IS NOT A DRILL!']"},
+    {t:"flavor",tx:"The paradox resolves. Reality settles. Four remain standing in what is left of the arena:\n\nNoah, still laughing.\nEnric, tears returning.\nAlex, watching everything.\nAdo, grinning."},
+    {t:"spk-enric",tx:"'The story continues.' Enric's voice is quiet now. The domain is gone. What remains is just him. 'But it is a different story now. You all... you forced me to write something new.'",spk:"enric"},
+    {t:"spk-alex",tx:"Alex puts his dice away. All of them. 'The roll was always rigged toward you,' he admits. 'I calculated it seventeen times. You were always going to be the one standing at the end. I just... wanted to see if I could change it.'",spk:"alex"},
+    {t:"spk-ado",tx:"'that was the most fun I have ever had,' Ado says, 'and I got to copy SEVEN things during that mess! SEVEN! The paradox made everything valid! I am basically at full power now!'",spk:"ado"},
+    {t:"spk-noah",tx:"'you all are INSANE,' Noah says, still laughing, 'completely insane. I love it. I love all of it. let us finish this. whoever wins, I just want to say: this was the best story I ever heard.'",spk:"noah"},
+    {t:"arena-feed",tx:"[ARENA ANNOUNCER: 'THE DOMAIN CLASH HAS LEFT ALL PARTICIPANTS WEAKENED BUT DETERMINED! THIS IS THE TRUE FINAL BATTLE! FOUR COMBATANTS REMAIN! THE CHAMPIONSHIP WILL BE DECIDED NOW!']"},
+    {t:"critical",tx:"Domain aftermath: all weakened. Four remain: Enric, Alex, Ado, Noah. The real final battle begins.",dmg:[{l:"Enric: 40 HP",c:"dc-red"},{l:"Alex: 42 HP",c:"dc-pink"},{l:"Ado: 22 HP",c:"dc-purple"},{l:"Noah: 0 HP",c:"dc-green"}]},
+  ],
+  hp:{jacob:0,jayash:0,noah:0,enric:40,ado:22,alex:42,consume:0,breezy:0,jeon:0},
+  core:{jacob:0,jayash:0,noah:0,enric:85,ado:80,alex:85,consume:0,breezy:0,jeon:0},
+  dead:["jacob","jeon","ash","breezy","consume"],
+  st:{jacob:"ELIMINATED",jayash:"ELIMINATED",noah:"READY TO LAUGH",enric:"NARRATIVE REBORN",ado:"FULL POWER COPY",alex:"DICE SHEATHED",consume:"ELIMINATED",breezy:"ELIMINATED",jeon:"ELIMINATED"}
+},
+
+{
+  num:"24",title:"THE FINAL FOUR · LAST STAND",sub:"Noah Falls. Ado Falls. Two Remain. Everything Leads Here.",
+  entries:[
+    {t:"arena-feed",tx:"[ARENA ANNOUNCER: 'THE FINAL STAND! FOUR REMAIN! THE ARENA IS AT MULTIVERSAL+ CALIBRATION! DAMAGE OUTPUT IS APPROACHING 1-A TIER! THIS IS IT!']"},
+    {t:"arena-feed",tx:"[ARENA ANNOUNCER: 'NOAH IS DEPLOYING THE CACOPHONY DOMAIN! FOR THE SECOND TIME TODAY! THIS TIME IT IS STRONGER! THE LAUGHTER IS ALL-CONsumING! EVERYONE IS FEELING IT! THIS IS THE SOUND OF A MAN WHO FINDS EVERYTHING FUNNY INCLUDING HIS OWN DEATH!']"},
+    {t:"spk-noah",tx:"'ok,' Noah says, 'ok. my turn.' He laughs one last time. The Cacophony Domain - rebuilt, stronger - erupts. 'ETERNAL LAUGHTER!' The sound wave hits everyone. Enric. Alex. Ado. All of them feel it.",spk:"noah"},
+    {t:"spk-enric",tx:"'The story ends with laughter.' Enric channels everything - the domain sacrifice, the paradox break, the new story - into a single @everyone blast. 'BILLIONS MUST READ. BILLIONS MUST REMEMBER. THE AUTHOR CRIED BECAUSE HE MEANT IT.'",spk:"enric"},
+    {t:"spk-alex",tx:"'One more roll.' Alex draws his final dice. Not to change the outcome. Just to see. 'Final Roll: Loaded.' The dice show 18. Perfect. It does not matter. The story is already written.",spk:"alex"},
+    {t:"spk-ado",tx:"'RUN IT BACK!' Ado screams everything he has - every copy, every contradiction, every moment of chaos - at Noah. 'THIS IS THE PARADOX BECOMING CONCLUSION!'",spk:"ado"},
+    {t:"ko",tx:"NOAH · ELIMINATED · THE LAUGH WAS THE POINT",sub:"He laughed through everything. The domains. The paradox. The ending. He died laughing because that was always who he was. The panties were right. They were always right."},
+    {t:"ko",tx:"ADO · ELIMINATED · PARADOX COMPLETE",sub:"He broke reality for fun and then helped put it back together. The brainrot never stopped. The rizz was eternal. He fell with a grin on his face."},
+    {t:"flavor",tx:"Two remain.\nEnric.\nAlex.\nThe arena is quiet except for the sound of two people who have been friends since childhood standing across from each other in the wreckage of everything."},
+    {t:"arena-feed",tx:"[ARENA ANNOUNCER: 'IT COMES DOWN TO THIS! ENRIC AND ALEX! TWO FRIENDS SINCE CHILDHOOD! THE NARRATIVE AND THE PROBABILITY! THE STORY AND THE ROLL! ONLY ONE WILL STAND!]"},
+    {t:"critical",tx:"Noah: eliminated (laughter). Ado: eliminated (paradox). Two remain: Enric (40 HP), Alex (42 HP).",dmg:[{l:"Noah: ELIMINATED",c:"dc-green"},{l:"Ado: ELIMINATED",c:"dc-purple"},{l:"TWO REMAIN",c:"dc-yellow"}]},
+  ],
+  hp:{jacob:0,jayash:0,noah:0,enric:38,ado:0,alex:38,consume:0,breezy:0,jeon:0},
+  core:{jacob:0,jayash:0,noah:0,enric:90,ado:0,alex:88,consume:0,breezy:0,jeon:0},
+  dead:["jacob","jeon","ash","ado","breezy","consume","alex","noah"],
+  st:{jacob:"ELIMINATED",jayash:"ELIMINATED",noah:"ELIMINATED",enric:"FINAL TWO",ado:"ELIMINATED",alex:"FINAL TWO",consume:"ELIMINATED",breezy:"ELIMINATED",jeon:"ELIMINATED"}
+},
+
+{
+  num:"25",title:"THE LAST ROLL · THE LAST WORD",sub:"Enric vs Alex. The Final Exchange. The Champion Is Crowned.",
+  entries:[
+    {t:"arena-feed",tx:"[ARENA ANNOUNCER: 'THIS IS THE FINAL EXCHANGE! ENRIC FATA VS ALEX! THE NARRATIVE CHRONICLE VS THE DICE GOD! WHOEVER WINS THIS EXCHANGE WINS THE CHAMPIONSHIP! THE ARENA IS AT MAXIMUM CALIBRATION!']"},
+    {t:"arena-feed",tx:"[ARENA ANNOUNCER: 'TWO FRIENDS. TWO CHILDREN WHO GREW UP TOGETHER. THE NARRATIVE AND THE PROBABILITY. THE STORY AND THE ROLL. THEY STAND ACROSS FROM EACH OTHER FOR THE LAST TIME. THE ARENA IS QUIET. EVERYONE IS WATCHING. THIS IS FOR EVERYTHING.']"},
+    {t:"spk-enric",tx:"'Alex.' Enric's voice breaks. 'You were always the one who understood. The roll was never random. The story was always there. You just... wanted to see if we could change it.'",spk:"enric"},
+    {t:"spk-alex",tx:"'We could have.' Alex rolls one final time. 12. Good. Not enough. 'We could have changed it, Enric. But we didn't. Because the story was too good to change.'",spk:"alex"},
+    {t:"spk-enric",tx:"'BILLIONS MUST READ FATA.' Enric speaks it one last time. The full weight of everything - every tear, every phase, every moment of the story - compressed into words. 'This is the ending. This was always the ending.'",spk:"enric"},
+    {t:"spk-alex",tx:"'Pour le Revachol.' Alex dismisses his dice. All of them. Forever. 'The roll was always yours, Enric. I just... needed to see it for myself.' He smiles. 'Good story.'",spk:"alex"},
+    {t:"ko",tx:"ALEX · ELIMINATED · THE ROLL IS COMPLETE",sub:"He rolled for everything. The domains. The paradox. The friendship. The ending. The dice said Enric all along. He knew. He rolled anyway. That was the point. That was always the point."},
+    {t:"flavor",tx:"The arena is quiet.\n\nFor the first time all day, nobody is talking.\n\nEnric stands in the center of what is left. He is still crying. He has been crying since before anyone else arrived and he will be crying after.\n\nThe story is complete."},
+    {t:"arena-feed",tx:"[ARENA ANNOUNCER: 'THE CHAMPION IS CROWNED. ENRIC FATA. THE @EVERYONE PROPHET. THE NARRATIVE MASTER. THE ONE WHO CRIED BECAUSE HE MEANT IT. TWENTY-FIVE PHASES. EIGHT CASUALTIES. THE THREE-WAY DOMAIN CLASH WILL BE STUDIED FOR DECADES. THE ARENA IS QUIET. IT HAS NEVER BEEN THIS QUIET BEFORE.']"},
+    {t:"winner-entry",tx:"ENRIC FATA · UNDISPUTED CHAMPION",sub:"Final HP: 38. Narrative CORE: 100. Never stopped. Never stopped crying. The story was always his."},
+    {t:"arena-feed",tx:"[ARENA FEED: Battle concluded. Duration: twenty-five phases. Casualties: eight. Champion: Enric Fata. The Three-Way Domain Clash will be studied for decades. The arena is quiet. It has never been this quiet before.]\n[END LOG.]"},
+  ],
+  hp:{jacob:0,jayash:0,noah:0,enric:38,ado:0,alex:0,consume:0,breezy:0,jeon:0},
+  core:{jacob:0,jayash:0,noah:0,enric:100,ado:0,alex:0,consume:0,breezy:0,jeon:0},
+  dead:["jacob","jeon","ash","ado","breezy","consume","alex","noah"],winner:"enric",
+  st:{jacob:"ELIMINATED",jayash:"ELIMINATED",noah:"ELIMINATED",enric:"CHAMPION",ado:"ELIMINATED",alex:"ELIMINATED",consume:"ELIMINATED",breezy:"ELIMINATED",jeon:"ELIMINATED"}
+}
+
+];
+
+let cur = -1;
+
+const charColors = {jacob:"var(--c-jacob)",jayash:"var(--c-jay)",noah:"var(--c-noah)",enric:"var(--c-enric)",ado:"var(--c-ado)",alex:"var(--c-alex)",consume:"var(--c-consume)",breezy:"var(--c-breezy)",jeon:"var(--c-jeon)"};
+
+function setHP(id,val){
+  const n=document.getElementById('hp-'+id);
+  const b=document.getElementById('bar-'+id);
+  if(!n||!b)return;
+  const v=Math.max(0,val);
+  n.textContent=v;
+  b.style.width=v+'%';
+  b.style.background=v<=0?'#1e1e1e':charColors[id]||'#666';
+}
+
+function setCORE(id,val){
+  const n=document.getElementById('core-'+id);
+  const b=document.getElementById('corebar-'+id);
+  if(!n||!b)return;
+  const v=Math.max(0,Math.min(100,val));
+  n.textContent=v;
+  b.style.width=v+'%';
+}
+
+function setSt(id,text){
+  const el=document.getElementById('status-'+id);
+  if(el)el.textContent=text;
+}
+
+function nextPhase(){
+  const _btn=document.getElementById('btn-next');
+  if(_btn&&_btn.disabled)return;
+  if(_btn)_btn.disabled=true;
+  cur++;
+  if(cur>=phases.length){if(_btn)_btn.disabled=false;return;}
+  const p=phases[cur];
+  document.getElementById('phase-indicator').textContent='PHASE '+(cur+1)+' / '+phases.length;
+  const logDiv=document.getElementById('battle-log');
+  logDiv.style.display='block';
+  const block=document.createElement('div');
+  block.className='phase-block';
+  block.innerHTML='<div class="phase-header"><div class="phase-num">'+p.num+'</div><div><div class="phase-title-h">'+p.title+'</div><div class="phase-sub-h">'+p.sub+'</div></div></div>';
+  logDiv.appendChild(block);
+
+  let dice1=0,dice2=0;
+  p.entries.forEach(function(e,i){
+    setTimeout(function(){
+      const el=document.createElement('div');
+      const typeClasses={
+        flavor:'log-entry flavor',critical:'log-entry critical',sad:'log-entry sad',
+        sacrifice:'log-entry sacrifice','rage-entry':'log-entry rage-entry',tragic:'log-entry tragic',
+        'jackpot-entry':'log-entry jackpot-entry',ko:'log-entry ko','elim-sad':'log-entry elim-sad',
+        'elim-tragic':'log-entry elim-tragic','winner-entry':'log-entry winner-entry',
+        'alex-stat':'log-entry alex-stat','ado':'log-entry ado-speech','ado-speech':'log-entry ado-speech',
+        'breezy-entry':'log-entry breezy-entry','consume-entry':'log-entry consume-entry',
+        'arena-feed':'log-entry arena-feed','spiral':'log-entry spiral',
+        'ultimate':'log-entry ultimate','rbd-entry':'log-entry rbd-entry',
+        'reaction':'log-entry reaction','parallel':'log-entry parallel',
+        'memorial':'log-entry memorial','domain-clash':'log-entry domain-clash',
+        'announcer':'log-entry announcer',
+        normal:'log-entry'
+      };
+      el.className=typeClasses[e.t]||'log-entry';
+      // Apply character speech color if spk field is set
+      if(e.spk){el.classList.add('spk-'+e.spk);}
+      // Handle types that map to speaker colors
+      if(e.t==='spk-jacob')el.classList.add('spk-jacob');
+      if(e.t==='spk-jay')el.classList.add('spk-jay');
+      if(e.t==='spk-ash')el.classList.add('spk-ash');
+      if(e.t==='spk-noah')el.classList.add('spk-noah');
+      if(e.t==='spk-enric')el.classList.add('spk-enric');
+      if(e.t==='spk-ado')el.classList.add('spk-ado');
+      if(e.t==='spk-jeon')el.classList.add('spk-jeon');
+
+      if(e.t==='ko'){
+        el.innerHTML='<span class="ko-name">&#10005; '+e.tx+'</span>'+(e.sub||'');
+      } else if(e.t==='elim-sad'){
+        el.innerHTML='<span class="elim-name">&#9825; '+e.tx+'</span>'+(e.sub?'<br><br>'+e.sub:'');
+      } else if(e.t==='elim-tragic'){
+        el.innerHTML='<span class="elim-name-t">&#9825; '+e.tx+'</span>'+(e.sub?'<br><br>'+e.sub:'');
+      } else if(e.t==='winner-entry'){
+        el.innerHTML='<span class="winner-name">&#9733; '+e.tx+'</span>'+(e.sub?'<br><br>'+e.sub:'');
+      } else if(e.t==='larp'){
+        dice1=Math.floor(Math.random()*6)+1;
+        dice2=Math.floor(Math.random()*6)+1;
+        const total=dice1+dice2;
+        const power=total<=4?'WEAK':total<=8?'MODERATE':total<=10?'STRONG':'CRITICAL';
+        const dd=document.createElement('div');
+        dd.className='dice-display';
+        dd.innerHTML='<div class="die">'+dice1+'</div><div class="die">'+dice2+'</div><span class="dice-total">= '+total+' ('+power+')</span>';
+        el.innerHTML=e.tx.replace(/\n/g,'<br>');
+        el.appendChild(dd);
+      } else {
+        el.innerHTML=e.tx.replace(/\n/g,'<br>');
+      }
+      if(e.dmg){
+        const row=document.createElement('div');
+        row.className='dmg-row';
+        e.dmg.forEach(function(d){
+          const chip=document.createElement('span');
+          chip.className='dmg-chip '+d.c;
+          chip.textContent=d.l;
+          row.appendChild(chip);
+        });
+        el.appendChild(row);
+      }
+      block.appendChild(el);
+      el.scrollIntoView({behavior:'smooth',block:'nearest'});
+    },i*240);
+  });
+
+  const delay=p.entries.length*240+400;
+  setTimeout(function(){
+    const hpToUse=p.hpActual||p.hp;
+    Object.keys(hpToUse).forEach(function(f){setHP(f,hpToUse[f]);});
+    if(p.core)Object.keys(p.core).forEach(function(f){setCORE(f,p.core[f]);});
+    if(p.st)Object.keys(p.st).forEach(function(f){setSt(f,p.st[f]);});
+    if(p.dead){
+      p.dead.forEach(function(f){
+        const card=document.getElementById('card-'+f);
+        if(!card)return;
+        if(f==='ash'){card.classList.add('sacrificed');}
+        else{card.classList.add('dead');}
+        const sb=document.getElementById('status-'+f);
+        if(sb){sb.className='status-badge s-dead';sb.textContent='ELIMINATED';}
+      });
+    }
+    const jayCard=document.getElementById('card-jayash');
+    if(p.st&&p.st.jayash&&(p.st.jayash.indexOf('RAGE')>-1||p.st.jayash.indexOf('GRIEF')>-1||p.st.jayash.indexOf('SPIRAL')>-1)){
+      if(jayCard)jayCard.classList.add('rage');
+    }
+    if(p.st&&p.st.jayash&&p.st.jayash.indexOf('SPIRAL')>-1){
+      if(jayCard){jayCard.classList.remove('rage');jayCard.classList.add('spiral-glow');}
+    }
+    const alexCard=document.getElementById('card-alex');
+    if(p.st&&p.st.alex&&p.st.alex.indexOf('DOMAIN')>-1){
+      if(alexCard)alexCard.classList.add('alex-domain');
+    }
+    const adoCard=document.getElementById('card-ado');
+    if(p.st&&p.st.ado&&p.st.ado.indexOf('DOMAIN')>-1){
+      if(adoCard)adoCard.classList.add('ado-domain');
+    }
+    const enricCard=document.getElementById('card-enric');
+    if(p.st&&p.st.enric&&p.st.enric.indexOf('DOMAIN')>-1){
+      if(enricCard)enricCard.classList.add('enric-domain');
+    }
+    if(cur>=16&&cur<=22){
+      document.querySelectorAll('.fighter-card:not(.dead):not(.sacrificed)').forEach(function(card){
+        card.classList.add('domain-active');
+      });
+    }
+    if(p.winner){
+      const wc=document.getElementById('card-'+p.winner);
+      if(wc){wc.classList.remove('dead');wc.classList.add('champion');}
+      const cs=document.getElementById('crown-section');
+      if(cs){cs.style.display='block';setTimeout(function(){cs.scrollIntoView({behavior:'smooth',block:'start'});},600);}
+    }
+    const btn=document.getElementById('btn-next');
+    const labs=[
+      'PHASE 2: FIRST BLOOD \u2192','PHASE 3: TERRARIA MODE \u2192',
+      'PHASE 4: RENNE DESCENDS \u2192','PHASE 5: THE WEAKNESS \u2192',
+      'PHASE 6: JACOB\'S REQUIEM \u2192','PHASE 7: JEON\'S LAST STAND \u2192',
+      'PHASE 8: KILLED IN ACTION \u2192','PHASE 9: JAY FALLS \u2192',
+      'PHASE 10: SPIRAL POWER \u2192','PHASE 11: THE LURKER WAKES \u2192',
+      'PHASE 12: ADO ASCENDS \u2192','PHASE 13: RETURN BY DEATH \u2192',
+      'PHASE 14: ALEX UNRAVELS \u2192','PHASE 15: NOAH\'S EMERGENCY \u2192',
+      'PHASE 16: ALL FICTION \u2192','PHASE 17: DOMAIN CLASH \u2192',
+      'PHASE 18: RULE COLLISION \u2192','PHASE 19: TIMELINE SPLINTER \u2192',
+      'PHASE 20: NARRATIVE VS PROBABILITY \u2192','PHASE 21: AUTHORITY BREAK \u2192',
+      'PHASE 22: DOMAIN SINGULARITY \u2192','PHASE 23: AFTERMATH \u2192',
+      'PHASE 24: FINAL STAND \u2192','PHASE 25: LAST ROLL \u2192'
+    ];
+    if(cur>=phases.length-1){
+      btn.textContent='BATTLE COMPLETE';
+      btn.disabled=true;
+    } else {
+      btn.textContent=labs[cur]||'NEXT PHASE \u2192';
+      btn.disabled=false;
+    }
+  },delay);
+}
+
+function resetBattle(){
+  cur=-1;
+  const init={jacob:100,jayash:100,noah:100,enric:100,ado:100,alex:100,consume:65,breezy:100,jeon:100};
+  Object.keys(init).forEach(function(f){setHP(f,init[f]);});
+  const initCore={jacob:80,jayash:50,noah:70,enric:80,ado:60,alex:100,consume:40,breezy:50,jeon:90};
+  Object.keys(initCore).forEach(function(f){setCORE(f,initCore[f]);});
+  const initSt={
+    jacob:'ACTIVE',jayash:'ACTIVE · DUO',noah:'ACTIVE',enric:'ACTIVE · FIGHTING',
+    ado:'omg omg',alex:'EXISTENT · 100 MORALE',consume:'ACTIVE · SILENT',breezy:'ACTIVE',jeon:'ACTIVE · HAPPY TO BE HERE'
+  };
+  Object.keys(initSt).forEach(function(f){
+    const sb=document.getElementById('status-'+f);
+    if(sb){sb.className='status-badge s-alive';sb.textContent=initSt[f];}
+  });
+  const accents={jacob:'var(--c-jacob)',jayash:'var(--c-jay)',noah:'var(--c-noah)',enric:'var(--c-enric)',ado:'var(--c-ado)',alex:'var(--c-alex)',consume:'var(--c-consume)',breezy:'var(--c-breezy)',jeon:'var(--c-jeon)'};
+  Object.keys(accents).forEach(function(f){
+    const c=document.getElementById('card-'+f);
+    if(c){c.className='fighter-card';c.style.setProperty('--accent',accents[f]);}
+  });
+  document.querySelectorAll('.domain-active, .alex-domain, .ado-domain, .enric-domain').forEach(function(el){
+    el.classList.remove('domain-active','alex-domain','ado-domain','enric-domain');
+  });
+  const alexBadge=document.getElementById('alex-badge');
+  if(alexBadge)alexBadge.textContent='EXISTENT';
+  const rbdEl=document.getElementById('rbd-breezy');
+  const rbdBar=document.getElementById('rbdbar-breezy');
+  if(rbdEl)rbdEl.textContent='50%';
+  if(rbdBar)rbdBar.style.width='50%';
+  document.getElementById('battle-log').innerHTML='';
+  document.getElementById('battle-log').style.display='none';
+  document.getElementById('crown-section').style.display='none';
+  document.getElementById('phase-indicator').textContent='PHASE 0 / 25';
+  const btn=document.getElementById('btn-next');
+  btn.textContent='BEGIN BATTLE';
+  btn.disabled=false;
+}
+</script>
+</body>
+</html>
